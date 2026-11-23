@@ -1,6 +1,6 @@
 {
   "owner": "acrazypie",
-  "generated_at": "2026-11-19T16:40:24.488Z",
+  "generated_at": "2026-11-23T16:51:38.000Z",
   "source": "github-profile-scrape",
   "repos": [
     {
@@ -22,7 +22,7 @@
       "name": "color-game",
       "full_name": "acrazypie/color-game",
       "description": "A fun and simple javascript game",
-      "language": "CSS",
+      "language": "JavaScript",
       "homepage": "https://colorgame.egenesio.com/",
       "url": "https://github.com/acrazypie/color-game",
       "topics": [
