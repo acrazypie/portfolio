@@ -1,34 +1,44 @@
 {
   "owner": "acrazypie",
-  "generated_at": "2026-11-23T16:51:38.000Z",
+  "generated_at": "2026-11-30T17:49:04.603Z",
   "source": "github-profile-scrape",
   "repos": [
     {
-      "name": "stegano",
-      "full_name": "acrazypie/stegano",
-      "description": "A Python tool for hiding files in images using LSB steganography.",
+      "name": "hints",
+      "full_name": "acrazypie/hints",
+      "description": "Music recommendations from the files you own: scan your library, get Last.fm suggestions, build playlists and export M3U. Terminal app first.",
       "language": "Python",
-      "homepage": "",
-      "url": "https://github.com/acrazypie/stegano",
+      "homepage": "https://egenesio.com",
+      "url": "https://github.com/acrazypie/hints",
       "topics": [
         "cli",
-        "encryption-decryption",
+        "flask",
+        "lastfm",
+        "m3u",
+        "music",
+        "music-discovery",
+        "music-recommendations",
+        "mutagen",
+        "playlist",
         "python",
-        "stenography"
+        "self-hosted",
+        "terminal",
+        "textual"
       ],
-      "stars": 1
+      "stars": 0
     },
     {
-      "name": "color-game",
-      "full_name": "acrazypie/color-game",
-      "description": "A fun and simple javascript game",
-      "language": "JavaScript",
-      "homepage": "https://colorgame.egenesio.com/",
-      "url": "https://github.com/acrazypie/color-game",
+      "name": "wayl",
+      "full_name": "acrazypie/wayl",
+      "description": "A small social music log.",
+      "language": "Python",
+      "homepage": "http://getwayl.com/",
+      "url": "https://github.com/acrazypie/wayl",
       "topics": [
-        "game",
-        "html-css-javascript",
-        "web"
+        "music",
+        "navidrome",
+        "plex",
+        "self-hosted"
       ],
       "stars": 0
     },
@@ -55,17 +65,16 @@
       "stars": 0
     },
     {
-      "name": "wayl",
-      "full_name": "acrazypie/wayl",
-      "description": "A small social music log.",
-      "language": "Python",
-      "homepage": "http://getwayl.com/",
-      "url": "https://github.com/acrazypie/wayl",
+      "name": "color-game",
+      "full_name": "acrazypie/color-game",
+      "description": "A fun and simple javascript game",
+      "language": "JavaScript",
+      "homepage": "https://colorgame.egenesio.com/",
+      "url": "https://github.com/acrazypie/color-game",
       "topics": [
-        "music",
-        "navidrome",
-        "plex",
-        "self-hosted"
+        "game",
+        "html-css-javascript",
+        "web"
       ],
       "stars": 0
     },
