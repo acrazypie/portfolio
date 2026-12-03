@@ -1338,3 +1338,115 @@ footer span:first-child {
     border: 2px solid var(--line);
     background: var(--paper);
 }
+
+/* ─── PROJECT CARDS: readable tags and action buttons ───────── */
+.project .lang {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--accent-fill);
+    color: var(--accent-ink);
+    border: none;
+    border-radius: 8px;
+    padding: 0.3rem 0.7rem;
+    letter-spacing: 0.02em;
+    transform: rotate(-1deg);
+}
+.project__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.project__case,
+.project__play,
+.project__repo-link {
+    border: 2px solid var(--line-hi);
+    background: var(--paper);
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 14px;
+}
+.project__case {
+    height: 3rem;
+    padding: 0 1.1rem;
+    color: var(--white);
+}
+.project__case-arrow { color: var(--white); }
+.project__play {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 14px;
+    color: var(--accent-fill);
+}
+.project__arrow,
+.project__repo-link,
+.project__actions .arr {
+    color: var(--white);
+    opacity: 0.9;
+}
+.project__case:hover,
+.project__case:focus-visible,
+.project__play:hover,
+.project__play:focus-visible {
+    background: var(--accent-fill);
+    border-color: var(--accent-fill);
+    color: var(--accent-ink);
+}
+.project__case:hover .project__case-arrow { color: var(--accent-ink); }
+.project__play:hover { color: var(--accent-ink); }
+
+/* ─── 3D BUTTONS: raised tile with a solid lower edge ─────────
+ * Icons, buttons and links that act on click. Pressing sinks the tile
+ * into its edge. Light mode uses a darker edge so it still reads on white.
+ */
+:root {
+    --edge-3d: #0b0b0b;
+    --lift-3d: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+[data-theme="light"] {
+    --edge-3d: #b5b5b5;
+    --lift-3d: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.icon-link,
+.project__case,
+.project__play,
+.project__repo-link,
+.nav__burger,
+.theme-toggle,
+.lang-toggle,
+.cta-link,
+.drawer-theme,
+.drawer-lang-toggle,
+.nav__drawer a {
+    box-shadow: 0 5px 0 var(--edge-3d), 0 10px 18px rgba(0, 0, 0, 0.22), var(--lift-3d);
+    transition:
+        transform 0.12s var(--ease),
+        box-shadow 0.12s var(--ease),
+        background 0.2s,
+        border-color 0.2s,
+        color 0.2s;
+    position: relative;
+    top: 0;
+}
+.icon-link:hover,
+.project__case:hover,
+.project__play:hover,
+.project__repo-link:hover,
+.nav__burger:hover,
+.cta-link:hover,
+.nav__drawer a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--edge-3d), 0 14px 22px rgba(0, 0, 0, 0.26), var(--lift-3d);
+}
+.icon-link:active,
+.project__case:active,
+.project__play:active,
+.project__repo-link:active,
+.nav__burger:active,
+.cta-link:active,
+.nav__drawer a:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 var(--edge-3d), 0 2px 4px rgba(0, 0, 0, 0.2), var(--lift-3d);
+}
