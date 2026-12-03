@@ -1,13 +1,13 @@
 /* ─── TOKENS ─────────────────────────────────────────────── */
-/* Tape style: black and white, one accent (#a8dca0). */
+/* Tape style: black and white, one accent (#8E93CB). */
 :root {
     --bg: #191919;
     --nav-bg: rgba(25, 25, 25, 0.92);
     --line: rgba(249, 249, 249, 0.14);
     --line-hi: rgba(249, 249, 249, 0.3);
-    --green: #a8dca0;
-    --green-lo: rgba(168, 220, 160, 0.35);
-    --accent-fill: #a8dca0;
+    --green: #8E93CB;
+    --green-lo: rgba(142, 147, 203, 0.35);
+    --accent-fill: #8E93CB;
     --accent-ink: #191919;
     --paper: #222222;
     --white: #f9f9f9;
@@ -26,7 +26,7 @@
     --line-hi: rgba(25, 25, 25, 0.3);
     --green: #191919;
     --green-lo: rgba(25, 25, 25, 0.25);
-    --accent-fill: #a8dca0;
+    --accent-fill: #8E93CB;
     --accent-ink: #191919;
     --paper: #ffffff;
     --white: #191919;
@@ -711,12 +711,12 @@ a {
     color: var(--green-lo);
     letter-spacing: 0.08em;
     padding: 0.18rem 0.55rem;
-    border: 1px solid rgba(74, 222, 128, 0.15);
+    border: 1px solid rgba(142, 147, 203, 0.15);
 }
 
 [data-theme="light"] .lang {
     color: #2d7a45;
-    border-color: rgba(45, 157, 79, 0.4);
+    border-color: rgba(142, 147, 203, 0.4);
 }
 
 .project__arrow {
@@ -762,7 +762,7 @@ a {
 .project__play:hover,
 .project__play:focus-visible {
     border-color: var(--line-hi);
-    background: rgba(74, 222, 128, 0.08);
+    background: rgba(142, 147, 203, 0.08);
     color: var(--white);
     transform: scale(1.08);
 }
@@ -806,7 +806,7 @@ a {
 .project__case:hover,
 .project__case:focus-visible {
     border-color: var(--line-hi);
-    background: rgba(74, 222, 128, 0.08);
+    background: rgba(142, 147, 203, 0.08);
     color: var(--white);
 }
 
@@ -1156,7 +1156,7 @@ footer span:first-child {
 
 /* ─── TAPE STYLE (shapes and accents) ───────────────────────
  * Text that is green uses --green (ink in light mode, so it stays readable).
- * Green fills and outlines use --accent-fill (#a8dca0 in both modes).
+ * Green fills and outlines use --accent-fill (#8E93CB in both modes).
  */
 .hero__name em,
 .contact__heading em {

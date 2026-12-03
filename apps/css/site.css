@@ -1,5 +1,5 @@
 /* Tape style, shared by the home list and the app pages.
-   Black and white, one accent (#a8dca0). Dark is the default; light is set by data-theme="light". */
+   Black and white, one accent (#8E93CB). Dark is the default; light is set by data-theme="light". */
 
 :root {
   color-scheme: dark;
@@ -9,7 +9,7 @@
   --line: #2B2B2B;
   --line-hi: #3A3A3A;
   --focus: #F9F9F9;
-  --accent: #A8DCA0;
+  --accent: #8E93CB;
   --accent-ink: #191919;
 }
 :root[data-theme="light"] {
@@ -20,7 +20,7 @@
   --line: #E4E4E4;
   --line-hi: #BDBDBD;
   --focus: #191919;
-  --accent: #A8DCA0;
+  --accent: #8E93CB;
   --accent-ink: #191919;
 }
 
