@@ -265,3 +265,24 @@ h1, h2, h3, .app-title, .name, .feature-list h3, .app-name { font-family: "Baloo
 .theme-btn .icon-sun { display: none; }
 :root[data-theme="light"] .theme-btn .icon-moon { display: none; }
 :root[data-theme="light"] .theme-btn .icon-sun { display: block; }
+
+/* ─── APP PAGES on phones: the logo, and buttons that fit ─── */
+.logo-eg { font: 800 26px/1 "Baloo 2", system-ui, sans-serif; color: var(--accent); letter-spacing: 0.02em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.actions .textlink, .actions .pill {
+  flex: 1 1 auto; justify-content: center; text-align: center; flex-direction: column;
+  padding: 10px 16px; min-height: 48px; line-height: 1.25;
+}
+.actions .textlink small, .actions .pill small { display: block; font-size: 12px; margin-top: 2px; opacity: 0.85; }
+.actions .textlink small::before { content: none; }
+#dl-apk { flex: 1 1 100%; }
+@media (min-width: 600px) {
+  #dl-apk { flex: 0 0 auto; }
+  .actions .textlink, .actions .pill { flex: 0 0 auto; }
+}
+.feature-list li { grid-template-columns: 1fr; gap: 6px; }
+@media (min-width: 700px) {
+  .feature-list li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px 32px; }
+}
+#dl-apk small, #dl-apk span { color: var(--accent-ink); }
+#dl-apk small { opacity: 0.8; }
