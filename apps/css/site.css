@@ -303,3 +303,7 @@ h1, h2, h3, .app-title, .name, .feature-list h3, .app-name { font-family: "Baloo
 .theme-btn { width: 44px; height: 40px; padding: 0; }
 .lang-toggle { height: 40px; }
 .donate { height: 40px; }
+
+/* The home list grows with the cards, so the page scrolls on phones and desktops. */
+.home-page { height: auto; min-height: 100vh; min-height: 100svh; overflow: visible; }
+.home-page .shell { height: auto; min-height: 100vh; min-height: 100svh; }
