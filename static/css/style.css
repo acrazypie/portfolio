@@ -1450,3 +1450,65 @@ footer span:first-child {
     transform: translateY(4px);
     box-shadow: 0 1px 0 var(--edge-3d), 0 2px 4px rgba(0, 0, 0, 0.2), var(--lift-3d);
 }
+
+/* ─── PROJECT CARD FIXES ─────────────────────────────────────
+ * The repo link is an invisible overlay over the whole card: it must not
+ * get a border, fill or 3D edge. Arrows use the outline grey.
+ */
+.project .project__repo-link,
+.project .project__repo-link:hover,
+.project .project__repo-link:active {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+    border-radius: 0;
+}
+.project__actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+.project__actions > * { flex: 0 0 auto; }
+.project__arrow,
+.project__case-arrow,
+.project__actions .arr {
+    color: var(--line-hi);
+    opacity: 1;
+}
+.project__case:hover .project__case-arrow { color: var(--accent-ink); }
+
+/* ─── SECTION TAGS: a tape label, not spaced caps ───────────── */
+.sec-tag {
+    display: inline-block;
+    font-family: var(--syne);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--accent-ink);
+    background: var(--accent-fill);
+    padding: 0.25rem 0.8rem;
+    border-radius: 8px;
+    transform: rotate(-1deg);
+}
+
+/* ─── CONTACT HEADING: one line ─────────────────────────────── */
+.contact__heading {
+    white-space: nowrap;
+    font-size: clamp(1.9rem, 8.5vw, 4rem);
+}
+
+/* Phones: cards stack in one column, so the action row always has the full width. */
+@media (max-width: 899px) {
+    .project {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .project__actions {
+        width: 100%;
+    }
+}
