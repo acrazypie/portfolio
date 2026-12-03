@@ -319,6 +319,92 @@ window.APPS = [
       "fr": "Un générateur de palettes de couleurs rapide et privé.",
       "es": "Un generador de paletas de colores rápido y privado.",
       "ja": "速くて、プライバシーに配慮したカラーパレット生成ツール。"
+    },
+    "features": {
+      "en": [
+        {
+          "t": "Harmonious palettes",
+          "d": "Generate balanced palettes in one tap, or shake the phone for a new one."
+        },
+        {
+          "t": "From any photo",
+          "d": "Pick colours from a picture. The photo is analysed on your device and never uploaded."
+        },
+        {
+          "t": "Export anywhere",
+          "d": "Copy hex codes, or export as CSS, JSON or PNG, and share them with any app."
+        }
+      ],
+      "it": [
+        {
+          "t": "Palette armoniche",
+          "d": "Genera palette bilanciate con un tocco, o scuoti il telefono per una nuova."
+        },
+        {
+          "t": "Da una foto qualsiasi",
+          "d": "Scegli i colori da un’immagine. La foto viene analizzata sul dispositivo e non viene mai caricata."
+        },
+        {
+          "t": "Esporta ovunque",
+          "d": "Copia i codici esadecimali o esportali in CSS, JSON o PNG, e condividili con qualsiasi app."
+        }
+      ],
+      "de": [
+        {
+          "t": "Harmonische Paletten",
+          "d": "Erzeuge ausgewogene Paletten mit einem Tippen, oder schüttle das Telefon für eine neue."
+        },
+        {
+          "t": "Aus jedem Foto",
+          "d": "Wähle Farben aus einem Bild. Das Foto wird auf dem Gerät analysiert und nie hochgeladen."
+        },
+        {
+          "t": "Überall exportieren",
+          "d": "Kopiere Hex-Codes oder exportiere als CSS, JSON oder PNG und teile sie mit jeder App."
+        }
+      ],
+      "fr": [
+        {
+          "t": "Palettes harmonieuses",
+          "d": "Crée des palettes équilibrées d’une pression, ou secoue le téléphone pour en obtenir une nouvelle."
+        },
+        {
+          "t": "À partir d’une photo",
+          "d": "Choisis des couleurs dans une image. La photo est analysée sur ton appareil et jamais envoyée."
+        },
+        {
+          "t": "Exporter partout",
+          "d": "Copie les codes hexadécimaux ou exporte-les en CSS, JSON ou PNG, et partage-les avec n’importe quelle appli."
+        }
+      ],
+      "es": [
+        {
+          "t": "Paletas armónicas",
+          "d": "Genera paletas equilibradas con un toque, o agita el teléfono para obtener una nueva."
+        },
+        {
+          "t": "Desde cualquier foto",
+          "d": "Elige colores de una imagen. La foto se analiza en tu dispositivo y nunca se sube."
+        },
+        {
+          "t": "Exporta donde quieras",
+          "d": "Copia los códigos hex o expórtalos como CSS, JSON o PNG, y compártelos con cualquier app."
+        }
+      ],
+      "ja": [
+        {
+          "t": "調和のとれたパレット",
+          "d": "ワンタップでバランスの良いパレットを生成。スマホを振れば新しいパレットに。"
+        },
+        {
+          "t": "どんな写真からも",
+          "d": "画像から色を選べます。写真は端末内で解析され、アップロードされることはありません。"
+        },
+        {
+          "t": "どこへでも書き出し",
+          "d": "16進数コードをコピーしたり、CSS・JSON・PNGで書き出して、好きなアプリと共有できます。"
+        }
+      ]
     }
   },
   {
