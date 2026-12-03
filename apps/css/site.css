@@ -252,3 +252,16 @@ h1, h2, h3, .app-title, .name, .feature-list h3, .app-name { font-family: "Baloo
 }
 .textlink:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .textlink#dl-apk { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* ─── THEME SWITCH: the same pill as the language button, with a moon or sun ─── */
+.theme-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 6px 12px;
+  border: 2px solid var(--line-hi); border-radius: 12px; background: var(--paper); color: var(--text);
+  text-decoration: none; text-underline-offset: 0; font: inherit;
+}
+.theme-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.theme-icon { display: inline-flex; width: 16px; height: 16px; }
+.theme-icon svg { width: 16px; height: 16px; }
+.theme-btn .icon-sun { display: none; }
+:root[data-theme="light"] .theme-btn .icon-moon { display: none; }
+:root[data-theme="light"] .theme-btn .icon-sun { display: block; }

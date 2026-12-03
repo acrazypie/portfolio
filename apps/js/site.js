@@ -249,8 +249,6 @@
     const btn = $('theme');
     if (!btn) return;
     const t = STRINGS[currentLang()];
-    const dark = document.documentElement.dataset.theme !== 'light';
-    btn.textContent = dark ? t.themeToLight : t.themeToDark;
     btn.setAttribute('aria-label', t.themeLabel);
   }
 
