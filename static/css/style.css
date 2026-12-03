@@ -1606,3 +1606,22 @@ footer span:first-child {
     color: var(--accent-ink);
     box-shadow: none;
 }
+
+/* ─── TOP BAR: the same logo and button sizes as on /apps ───── */
+.nav__logo {
+    font: 800 26px/1 var(--syne);
+    letter-spacing: 0.02em;
+}
+.nav .theme-toggle {
+    width: 44px;
+    height: 40px;
+    padding: 0;
+}
+.nav .lang-toggle,
+.nav .drawer-lang-toggle {
+    height: 40px;
+}
+.nav .nav__burger {
+    width: 40px;
+    height: 40px;
+}

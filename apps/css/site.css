@@ -298,3 +298,8 @@ h1, h2, h3, .app-title, .name, .feature-list h3, .app-name { font-family: "Baloo
 /* Language menu: the chosen language is outlined, hover fills it */
 .lang-menu li[aria-selected="true"] { background: transparent; color: var(--text); box-shadow: inset 0 0 0 2px var(--accent); }
 .lang-menu li:hover, .lang-menu li[aria-selected="true"]:hover { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+
+/* ─── TOP BAR: the same button sizes as on the home page ───── */
+.theme-btn { width: 44px; height: 40px; padding: 0; }
+.lang-toggle { height: 40px; }
+.donate { height: 40px; }
