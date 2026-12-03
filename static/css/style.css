@@ -1652,3 +1652,21 @@ footer span:first-child {
     transform: translateY(4px);
     box-shadow: 0 1px 0 var(--edge-3d), 0 2px 4px rgba(0, 0, 0, 0.2);
 }
+
+/* ─── MOBILE MENU: theme and language side by side ───────────── */
+.nav__drawer .drawer-controls {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    margin-bottom: 0.75rem;
+}
+.nav__drawer .drawer-theme,
+.nav__drawer .drawer-lang {
+    flex: 1 1 0;
+    min-width: 0;
+}
+.nav__drawer .drawer-theme,
+.nav__drawer .drawer-lang-toggle {
+    width: 100%;
+    margin-bottom: 0;
+}
