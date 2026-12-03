@@ -1670,3 +1670,11 @@ footer span:first-child {
     width: 100%;
     margin-bottom: 0;
 }
+.nav__drawer .drawer-controls .drawer-theme,
+.nav__drawer .drawer-controls .drawer-lang-toggle {
+    height: 64px;
+    padding: 0 1rem;
+    box-sizing: border-box;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
