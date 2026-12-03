@@ -1625,3 +1625,29 @@ footer span:first-child {
     width: 40px;
     height: 40px;
 }
+
+/* ─── APPS BUTTON on the main page: a green button under the hero icons ─── */
+.apps-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    min-height: 48px;
+    padding: 0.6rem 1.4rem;
+    border-radius: 14px;
+    background: var(--accent-fill);
+    color: var(--accent-ink);
+    font-family: var(--syne);
+    font-size: 1.1rem;
+    font-weight: 800;
+    box-shadow: 0 5px 0 var(--edge-3d), 0 10px 18px rgba(0, 0, 0, 0.22);
+    transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease);
+}
+.apps-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--edge-3d), 0 14px 22px rgba(0, 0, 0, 0.26);
+}
+.apps-button:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 var(--edge-3d), 0 2px 4px rgba(0, 0, 0, 0.2);
+}
