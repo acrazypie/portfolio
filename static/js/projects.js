@@ -16,7 +16,7 @@
   /* Repos with a case study page on this site. Add an entry here
      (and a projects/<name>/index.html page) to link a new one. */
   const CASE_STUDIES = {
-    wayl: "/projects/wayl",
+    wayl: "/apps/wayl/case",
   };
 
   const projectList = document.getElementById("projects-list");
