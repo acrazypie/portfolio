@@ -86,6 +86,9 @@ function initializeLanguageSelector() {
 }
 
 function updateLanguageDisplay(lang) {
+    document.querySelectorAll(".lang-menu li, .drawer-lang-menu li").forEach((item) => {
+        item.classList.toggle("active", item.dataset.lang === lang);
+    });
     const toggle = document.getElementById("lang-toggle");
     const toggleMobile = document.getElementById("lang-toggle-mobile");
     if (toggle) {

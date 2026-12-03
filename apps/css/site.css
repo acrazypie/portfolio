@@ -286,3 +286,15 @@ h1, h2, h3, .app-title, .name, .feature-list h3, .app-name { font-family: "Baloo
 }
 #dl-apk small, #dl-apk span { color: var(--accent-ink); }
 #dl-apk small { opacity: 0.8; }
+
+/* ─── DONATE: the same pill as the language button, with the Ko-fi cup ─── */
+.donate {
+  display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; padding: 6px 12px;
+  border: 2px solid var(--line-hi); border-radius: 12px; background: var(--paper); color: var(--text);
+  font-size: 14px; font-weight: 700; text-decoration: none;
+}
+.donate:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.donate .cup { flex: 0 0 auto; }
+/* Language menu: the chosen language is outlined, hover fills it */
+.lang-menu li[aria-selected="true"] { background: transparent; color: var(--text); box-shadow: inset 0 0 0 2px var(--accent); }
+.lang-menu li:hover, .lang-menu li[aria-selected="true"]:hover { background: var(--accent); color: var(--accent-ink); box-shadow: none; }

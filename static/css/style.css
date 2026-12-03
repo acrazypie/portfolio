@@ -1588,3 +1588,21 @@ footer span:first-child {
     border-color: var(--accent-fill);
     color: var(--accent-ink);
 }
+
+/* ─── LANGUAGE MENU: hover and the chosen language ───────────── */
+.lang-menu li:hover,
+.drawer-lang-menu li:hover {
+    background: var(--accent-fill);
+    color: var(--accent-ink);
+}
+.lang-menu li.active,
+.drawer-lang-menu li.active {
+    box-shadow: inset 0 0 0 2px var(--accent-fill);
+    font-weight: 800;
+    color: var(--white);
+}
+.lang-menu li.active:hover,
+.drawer-lang-menu li.active:hover {
+    color: var(--accent-ink);
+    box-shadow: none;
+}
