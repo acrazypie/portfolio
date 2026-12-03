@@ -1188,8 +1188,7 @@ footer span:first-child {
 }
 .project:nth-of-type(even) { transform: rotate(0.5deg); }
 .project::before { display: none; }
-.project:first-of-type::after,
-.project:first-of-type:hover::after {
+.project::after {
     content: "";
     position: absolute;
     top: -13px;
@@ -1200,6 +1199,14 @@ footer span:first-child {
     background: var(--accent-fill);
     opacity: 0.85;
     transform: rotate(-3deg);
+    pointer-events: none;
+}
+.project:nth-of-type(even)::after {
+    left: auto;
+    right: 22px;
+    margin-left: 0;
+    width: 90px;
+    transform: rotate(4deg);
 }
 .cta-link,
 .project__play,
@@ -1208,3 +1215,126 @@ footer span:first-child {
     border-radius: 12px;
 }
 .contact__row { border-radius: 8px; }
+
+/* ─── ICON LINKS (hero, contact) ───────────────────────────── */
+.hero__icons,
+.contact__icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+}
+.icon-link {
+    width: 52px;
+    height: 52px;
+    display: inline-grid;
+    place-items: center;
+    border: 2px solid var(--line-hi);
+    border-radius: 14px;
+    color: var(--white);
+    transition: background 0.25s var(--ease), color 0.25s, transform 0.25s var(--ease);
+}
+.icon-link:hover,
+.icon-link:focus-visible {
+    background: var(--accent-fill);
+    color: var(--accent-ink);
+    border-color: var(--accent-fill);
+    transform: translateY(-2px);
+}
+.contact__icons { margin-top: 2.5rem; }
+.contact__icons .icon-link { width: 64px; height: 64px; border-radius: 18px; }
+
+/* ─── MOBILE SPACING ───────────────────────────────────────── */
+.stack__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.stack__item {
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+#projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+.project {
+    padding: 26px 22px;
+    margin-bottom: 4px;
+}
+.project__actions {
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+.project__langs { gap: 8px; margin-top: 12px; }
+
+/* ─── MOBILE MENU (tape style) ─────────────────────────────── */
+.nav .nav__burger {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 2px solid var(--line-hi);
+    border-radius: 14px;
+    background: var(--paper);
+    transition: background 0.25s, border-color 0.25s;
+}
+.nav .nav__burger span {
+    width: 20px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--white);
+}
+.nav .nav__burger span:nth-child(2) { width: 14px; }
+.nav .nav__burger.open { background: var(--accent-fill); border-color: var(--accent-fill); }
+.nav .nav__burger.open span { background: var(--accent-ink); }
+.nav .nav__burger.open span:nth-child(1) { width: 20px; transform: translateY(7.5px) rotate(45deg); }
+.nav .nav__burger.open span:nth-child(2) { opacity: 0; }
+.nav .nav__burger.open span:nth-child(3) { width: 20px; transform: translateY(-7.5px) rotate(-45deg); }
+
+.nav__drawer {
+    background: var(--bg);
+    padding: 1.5rem 1.25rem 2rem;
+    gap: 0;
+}
+.nav__drawer a,
+.drawer-theme,
+.drawer-lang-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 0.85rem 1.1rem;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    background: var(--paper);
+    color: var(--white);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    border-bottom: 2px solid var(--line);
+}
+.nav__drawer a:last-child { border-bottom: 2px solid var(--line); }
+.nav__drawer a:hover,
+.drawer-theme:hover,
+.drawer-lang-toggle:hover {
+    background: var(--accent-fill);
+    border-color: var(--accent-fill);
+    color: var(--accent-ink);
+}
+.drawer-controls { border-bottom: none; margin-bottom: 0.5rem; }
+.drawer-lang-menu {
+    border-radius: 14px;
+    margin-bottom: 10px;
+    box-shadow: none;
+    border: 2px solid var(--line);
+    background: var(--paper);
+}
