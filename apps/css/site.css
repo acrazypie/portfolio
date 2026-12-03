@@ -304,3 +304,37 @@ h1, h2, h3, .app-title, .name, .feature-list h3, .app-name { font-family: "Baloo
 /* The home list grows with the cards, so the page scrolls on phones and desktops. */
 .home-page { height: auto; min-height: 100vh; min-height: 100svh; overflow: visible; }
 .home-page .shell { height: auto; min-height: 100vh; min-height: 100svh; }
+
+/* ─── APP HEAD: name and description, with the drawing small on the right ─── */
+.app { display: block; }
+.app-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 16px; }
+.app-head__text { min-width: 0; flex: 1 1 auto; }
+.app-head .preview { flex: 0 0 auto; width: 104px; margin-top: 0; max-width: none; }
+@media (min-width: 700px) {
+  .app-head .preview { width: 150px; }
+}
+@media (min-width: 1024px) {
+  .app-head { gap: 40px; }
+  .app-head .preview { width: 190px; }
+}
+
+/* ─── BACK LINK: the same pill as the other buttons ─── */
+.back.textlink { text-decoration: none; color: var(--text); font-size: 14px; font-weight: 700; }
+.back.textlink:hover { color: var(--accent-ink); }
+
+/* ─── FOOTER: legal and site on one row, the copyright on its own line on phones ─── */
+.foot { flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.foot .legal-links { white-space: nowrap; }
+.foot > span:nth-child(2) { order: 3; flex-basis: 100%; text-align: center; white-space: nowrap; }
+@media (min-width: 700px) {
+  .foot > span:nth-child(2) { order: 0; flex-basis: auto; text-align: left; }
+}
+
+/* ─── BUTTONS: Web App and Download APK share a line; GitHub sits beside Play Store ─── */
+.actions { flex-wrap: wrap; align-items: stretch; gap: 12px; }
+.actions .textlink,
+.actions .textlink#dl-apk { flex: 0 0 auto; }
+.actions .textlink.icon-btn { flex-direction: row; gap: 8px; padding: 8px 14px; }
+.gh-logo { flex: 0 0 auto; }
+#dl-apk { flex: 0 0 auto; }
+#dl-apk small { display: inline; font-size: 12px; }
