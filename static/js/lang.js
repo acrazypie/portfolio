@@ -1,12 +1,12 @@
 /* ─── INTERNATIONALIZATION (i18n) ────────────────────────── */
 
 const LANGUAGES = {
-    it: { name: "Italiano", flag: "🇮🇹" },
-    en: { name: "English", flag: "🇬🇧" },
-    fr: { name: "Français", flag: "🇫🇷" },
-    de: { name: "Deutsch", flag: "🇩🇪" },
-    es: { name: "Español", flag: "🇪🇸" },
-    ja: { name: "日本語", flag: "🇯🇵" },
+    it: { name: "Italiano", flag: "" },
+    en: { name: "English", flag: "" },
+    fr: { name: "Français", flag: "" },
+    de: { name: "Deutsch", flag: "" },
+    es: { name: "Español", flag: "" },
+    ja: { name: "日本語", flag: "" },
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -38,13 +38,13 @@ function initializeLanguageSelector() {
     langItem.className = "nav-lang";
     langItem.innerHTML = `
     <button class="lang-toggle" id="lang-toggle" aria-label="Change language">
-      <span class="lang-current">EN</span>
+      <svg class="globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><span class="lang-current">EN</span>
     </button>
     <ul class="lang-menu" id="lang-menu">
       ${Object.entries(LANGUAGES)
           .map(
               ([code, { name, flag }]) =>
-                  `<li data-lang="${code}" title="${name}" role="button">${flag} ${code.toUpperCase()}</li>`,
+                  `<li data-lang="${code}" title="${name}" role="button">${code.toUpperCase()}</li>`,
           )
           .join("")}
     </ul>

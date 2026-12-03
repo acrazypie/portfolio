@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="/apps/css/site.css?v=7">
+<link rel="stylesheet" href="/apps/css/site.css?v=8">
 <script type="speculationrules">
 {"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}
 </script>
@@ -22,11 +22,10 @@
       <a class="donate donate-d" href="https://ko-fi.com/egenesio" target="_blank" rel="noopener" data-i18n="donate">Donate on Ko-fi ↗</a>
       <div class="controls">
         <a class="donate donate-m" href="https://ko-fi.com/egenesio" target="_blank" rel="noopener" data-i18n="donateShort">Donate ↗</a>
-        <div class="seg" role="group" data-i18n-aria="langLabel" aria-label="Language">
-          <button type="button" data-lang="en" aria-pressed="true">EN</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" data-lang="it" aria-pressed="false">IT</button>
-        </div>
+        <div class="lang-wrap">
+        <button class="lang-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><svg class="globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><span class="lang-current">EN</span></button>
+        <ul class="lang-menu" role="listbox"></ul>
+      </div>
         <button class="theme-btn" id="theme" type="button" aria-label="Switch theme"></button>
       </div>
     </header>
@@ -39,7 +38,7 @@
       <a href="https://egenesio.com" target="_blank" rel="noopener" data-i18n="extEgenesio">egenesio.com</a>
     </footer>
 </div>
-<script src="/apps/js/apps.js?v=7"></script>
-<script src="/apps/js/site.js?v=7"></script>
+<script src="/apps/js/apps.js?v=8"></script>
+<script src="/apps/js/site.js?v=8"></script>
 </body>
 </html>

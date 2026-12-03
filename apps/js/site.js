@@ -65,6 +65,134 @@
       checking: 'Controllo l’ultima versione',
       releasePage: 'pagina della release',
       githubLatest: 'Ultima release su GitHub'
+    },
+    de: {
+      bio: 'Ein kleines App-Studio: ein Planer, ein Rätsel, ein Farbspiel und eine Palette, für den Browser und Android.',
+      extEgenesio: 'egenesio.com',
+      extKofi: 'Ko-fi',
+      donate: 'Auf Ko-fi unterstützen ↗',
+      donateShort: 'Unterstützen ↗',
+      themeToLight: 'Hell',
+      themeToDark: 'Dunkel',
+      langLabel: 'Sprache',
+      themeLabel: 'Design wechseln',
+      linkWeb: 'App öffnen ↗',
+      linkSource: 'Quellcode ansehen ↗',
+      linkApk: 'APK herunterladen',
+      metaSlate: 'Zeitblock-Planer · Web und Android',
+      metaSudoku: 'Logikrätsel · Web und Android',
+      metaColor: 'Farbspiel · Web und Android',
+      metaPalette: 'Palettengenerator · Web',
+      metaWayl: 'Soziales Musik-Logbuch · Selbst gehostet',
+      linkSite: 'Website ↗',
+      metaHints: 'Kommandozeilen-Tool · Open Source',
+      linkSetup: 'Einrichtungsanleitung ↗',
+      back: '← Alle Apps',
+      privacyLink: 'Datenschutz',
+      termsLink: 'Nutzungsbedingungen',
+      privacyTitle: 'Datenschutzerklärung',
+      termsTitle: 'Nutzungsbedingungen',
+      features: 'Was sie macht',
+      androidNote: 'Android: Beim ersten Mal musst du die Installation aus dieser Quelle eventuell erlauben.',
+      checking: 'Letzte Version wird geprüft',
+      releasePage: 'Release-Seite',
+      githubLatest: 'Neueste Version auf GitHub'
+    },
+    fr: {
+      bio: 'Un petit studio d’applications : un planificateur, un casse-tête, un jeu de couleurs et une palette, pour le navigateur et Android.',
+      extEgenesio: 'egenesio.com',
+      extKofi: 'Ko-fi',
+      donate: 'Soutenir sur Ko-fi ↗',
+      donateShort: 'Soutenir ↗',
+      themeToLight: 'Clair',
+      themeToDark: 'Sombre',
+      langLabel: 'Langue',
+      themeLabel: 'Changer de thème',
+      linkWeb: 'Ouvrir l’app ↗',
+      linkSource: 'Voir le code ↗',
+      linkApk: 'Télécharger l’APK',
+      metaSlate: 'Planificateur par blocs horaires · Web et Android',
+      metaSudoku: 'Grille logique · Web et Android',
+      metaColor: 'Jeu de couleurs · Web et Android',
+      metaPalette: 'Générateur de palettes · Web',
+      metaWayl: 'Journal musical social · Auto-hébergé',
+      linkSite: 'Site ↗',
+      metaHints: 'Outil en ligne de commande · Open source',
+      linkSetup: 'Guide d’installation ↗',
+      back: '← Toutes les apps',
+      privacyLink: 'Confidentialité',
+      termsLink: 'Conditions',
+      privacyTitle: 'Politique de confidentialité',
+      termsTitle: 'Conditions d’utilisation',
+      features: 'Ce qu’elle fait',
+      androidNote: 'Android : vous devrez peut-être autoriser l’installation depuis cette source la première fois.',
+      checking: 'Vérification de la dernière version',
+      releasePage: 'page de la version',
+      githubLatest: 'Dernière version sur GitHub'
+    },
+    es: {
+      bio: 'Un pequeño estudio de apps: un planificador, un rompecabezas, un juego de colores y una paleta, para el navegador y Android.',
+      extEgenesio: 'egenesio.com',
+      extKofi: 'Ko-fi',
+      donate: 'Apoyar en Ko-fi ↗',
+      donateShort: 'Apoyar ↗',
+      themeToLight: 'Claro',
+      themeToDark: 'Oscuro',
+      langLabel: 'Idioma',
+      themeLabel: 'Cambiar tema',
+      linkWeb: 'Abrir la app ↗',
+      linkSource: 'Ver código ↗',
+      linkApk: 'Descargar APK',
+      metaSlate: 'Planificador por bloques horarios · Web y Android',
+      metaSudoku: 'Cuadrícula lógica · Web y Android',
+      metaColor: 'Juego de colores · Web y Android',
+      metaPalette: 'Generador de paletas · Web',
+      metaWayl: 'Registro musical social · Autoalojado',
+      linkSite: 'Sitio ↗',
+      metaHints: 'Herramienta de línea de comandos · Código abierto',
+      linkSetup: 'Guía de instalación ↗',
+      back: '← Todas las apps',
+      privacyLink: 'Privacidad',
+      termsLink: 'Términos',
+      privacyTitle: 'Política de privacidad',
+      termsTitle: 'Términos de servicio',
+      features: 'Qué hace',
+      androidNote: 'Android: puede que tengas que permitir la instalación desde esta fuente la primera vez.',
+      checking: 'Comprobando la última versión',
+      releasePage: 'página de la versión',
+      githubLatest: 'Última versión en GitHub'
+    },
+    ja: {
+      bio: '小さなアプリのスタジオ：プランナー、パズル、色のゲーム、パレットを、ブラウザとAndroidで。',
+      extEgenesio: 'egenesio.com',
+      extKofi: 'Ko-fi',
+      donate: 'Ko-fiで支援 ↗',
+      donateShort: '支援 ↗',
+      themeToLight: 'ライト',
+      themeToDark: 'ダーク',
+      langLabel: '言語',
+      themeLabel: 'テーマを切り替え',
+      linkWeb: 'アプリを開く ↗',
+      linkSource: 'ソースを見る ↗',
+      linkApk: 'APKをダウンロード',
+      metaSlate: 'タイムブロック・プランナー · WebとAndroid',
+      metaSudoku: 'ロジックグリッド · WebとAndroid',
+      metaColor: 'カラーゲーム · WebとAndroid',
+      metaPalette: 'パレット生成 · Web',
+      metaWayl: 'ソーシャル音楽ログ · セルフホスト',
+      linkSite: 'サイト ↗',
+      metaHints: 'コマンドラインツール · オープンソース',
+      linkSetup: 'セットアップガイド ↗',
+      back: '← すべてのアプリ',
+      privacyLink: 'プライバシー',
+      termsLink: '利用規約',
+      privacyTitle: 'プライバシーポリシー',
+      termsTitle: '利用規約',
+      features: '主な機能',
+      androidNote: 'Android：初回はこの配布元からのインストールを許可する必要があります。',
+      checking: '最新リリースを確認中',
+      releasePage: 'リリースページ',
+      githubLatest: 'GitHubの最新リリース'
     }
   };
 
@@ -77,7 +205,12 @@
   function sessionSet(key, value) { try { sessionStorage.setItem(key, value); } catch (_) { /* ignore */ } }
   function sessionDel(key) { try { sessionStorage.removeItem(key); } catch (_) { /* ignore */ } }
   function $(id) { return document.getElementById(id); }
-  function currentLang() { return document.documentElement.lang === 'it' ? 'it' : 'en'; }
+  const LANGS = ['en', 'it', 'de', 'fr', 'es', 'ja'];
+  function currentLang() { return LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : 'en'; }
+  function allowedLangs() {
+    const list = (document.body.dataset.langs || LANGS.join(',')).split(',').filter(l => LANGS.includes(l));
+    return list.length ? list : ['en'];
+  }
   function findApp(slug) { return (window.APPS || []).find(a => a.slug === slug); }
 
   // ---------- Language ----------
@@ -91,9 +224,12 @@
     document.querySelectorAll('[data-i18n-aria]').forEach(el => {
       el.setAttribute('aria-label', t[el.dataset.i18nAria]);
     });
-    document.querySelectorAll('[data-lang]').forEach(btn => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+    document.querySelectorAll('.lang-current').forEach(el => { el.textContent = lang.toUpperCase(); });
+    document.querySelectorAll('.lang-menu [data-lang]').forEach(item => {
+      item.setAttribute('aria-selected', String(item.dataset.lang === lang));
     });
+    const themeBtn = $('theme');
+    if (themeBtn) themeBtn.setAttribute('aria-label', t.themeLabel);
     paintTheme();
     paintHomeTaglines(lang);
     renderApp(lang);
@@ -363,7 +499,7 @@
     const kind = document.body.dataset.legal;
     const app = findApp(document.body.dataset.app);
     const docs = window.LEGAL_DOC && window.LEGAL_DOC[kind];
-    const doc = docs && docs[lang];
+    const doc = docs && (docs[lang] || docs.it);
     if (!kind || !app || !doc || !$('legal-body')) return;
     const t = STRINGS[lang] || STRINGS.en;
     const heading = kind === 'privacy' ? t.privacyTitle : t.termsTitle;
@@ -399,17 +535,47 @@
   }
 
   // ---------- Start ----------
+  // The language dropdown: one toggle with a globe, one menu of codes (no flags).
+  function buildLangMenus(allowed) {
+    document.querySelectorAll('.lang-wrap').forEach(wrap => {
+      const toggle = wrap.querySelector('.lang-toggle');
+      const menu = wrap.querySelector('.lang-menu');
+      if (!toggle || !menu) return;
+      menu.innerHTML = '';
+      allowed.forEach(code => {
+        const li = document.createElement('li');
+        li.dataset.lang = code;
+        li.setAttribute('role', 'option');
+        li.textContent = code.toUpperCase();
+        li.addEventListener('click', () => {
+          setLang(code);
+          menu.classList.remove('show');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+        menu.appendChild(li);
+      });
+      toggle.addEventListener('click', e => {
+        e.stopPropagation();
+        const open = menu.classList.toggle('show');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+    });
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.lang-menu.show').forEach(m => m.classList.remove('show'));
+    });
+  }
+
   function init() {
     applyTheme(safeGet('theme') === 'light' ? 'light' : 'dark');
     buildHomeList();
 
+    const allowed = allowedLangs();
     const storedLang = safeGet('lang');
-    const browserItalian = (navigator.language || '').startsWith('it');
-    setLang(storedLang || document.body.dataset.defaultLang || (browserItalian ? 'it' : 'en'));
+    const browser = (navigator.language || '').split('-')[0];
+    const pick = [storedLang, document.body.dataset.defaultLang, browser].find(l => allowed.includes(l));
+    buildLangMenus(allowed);
+    setLang(pick || allowed[0]);
 
-    document.querySelectorAll('[data-lang]').forEach(btn => {
-      btn.addEventListener('click', () => setLang(btn.dataset.lang));
-    });
     $('theme').addEventListener('click', switchTheme);
 
     if (document.body.dataset.page === 'home') {
