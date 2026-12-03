@@ -434,3 +434,11 @@
     border-color: var(--accent-fill);
     color: var(--accent-ink);
 }
+
+/* ─── CASE STUDY: no menu, only the language and theme controls ─── */
+.case-page .nav__links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.case-page .nav__links li { list-style: none; }

@@ -13,15 +13,17 @@ window.addEventListener(
 const burger = document.getElementById("burger");
 const drawer = document.getElementById("drawer");
 
-burger.addEventListener("click", () => {
-    const isOpen = drawer.classList.toggle("open");
-    burger.classList.toggle("open", isOpen);
-    document.body.style.overflow = isOpen ? "hidden" : "";
-});
+if (burger && drawer) {
+    burger.addEventListener("click", () => {
+        const isOpen = drawer.classList.toggle("open");
+        burger.classList.toggle("open", isOpen);
+        document.body.style.overflow = isOpen ? "hidden" : "";
+    });
+}
 
 function closeDrawer() {
-    drawer.classList.remove("open");
-    burger.classList.remove("open");
+    if (drawer) drawer.classList.remove("open");
+    if (burger) burger.classList.remove("open");
     document.body.style.overflow = "";
 }
 
