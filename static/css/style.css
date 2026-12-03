@@ -1414,8 +1414,6 @@ footer span:first-child {
 .project__play,
 .project__repo-link,
 .nav__burger,
-.theme-toggle,
-.lang-toggle,
 .cta-link,
 .drawer-theme,
 .drawer-lang-toggle,
@@ -1510,5 +1508,32 @@ footer span:first-child {
     }
     .project__actions {
         width: 100%;
+    }
+}
+
+/* Desktop: number | title and text | actions, on one row per card. */
+@media (min-width: 900px) {
+    .project {
+        display: grid;
+        grid-template-columns: 100px minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 1.5rem;
+        padding: 1.8rem 1.4rem;
+    }
+    .project__meta {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+    }
+    .project__body {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: left;
+    }
+    .project__actions {
+        grid-column: 3;
+        grid-row: 1;
+        width: auto;
+        justify-self: end;
     }
 }
