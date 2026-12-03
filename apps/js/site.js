@@ -1,0 +1,425 @@
+// Shared behaviour: language, theme, the home list, the app pages, and the letter transitions.
+(function () {
+  // Interface strings. Every key must exist in both languages.
+  const STRINGS = {
+    en: {
+      bio: 'A small studio of apps: a planner, a puzzle, a game and a palette, for the browser and Android.',
+      extEgenesio: 'egenesio.com',
+      extKofi: 'Ko-fi',
+      donate: 'Donate on Ko-fi ↗',
+      donateShort: 'Donate ↗',
+      themeToLight: 'Light',
+      themeToDark: 'Dark',
+      langLabel: 'Language',
+      themeLabel: 'Switch theme',
+      linkWeb: 'Launch App ↗',
+      linkSource: 'View Source ↗',
+      linkApk: 'Download APK',
+      metaSlate: 'Time-block planner · Web and Android',
+      metaSudoku: 'Logic grid · Web and Android',
+      metaColor: 'Color game · Web and Android',
+      metaPalette: 'Palette generator · Web',
+      metaWayl: 'Social music log · Self-hosted',
+      linkSite: 'Website ↗',
+      metaHints: 'Command-line tool · Open source',
+      linkSetup: 'Setup guide ↗',
+      back: '← All apps',
+      privacyLink: 'Privacy',
+      termsLink: 'Terms',
+      privacyTitle: 'Privacy policy',
+      termsTitle: 'Terms of service',
+      features: 'What it does',
+      androidNote: 'Android: you may need to allow installs from this source the first time.',
+      checking: 'Checking latest release',
+      releasePage: 'release page',
+      githubLatest: 'Latest release on GitHub'
+    },
+    it: {
+      bio: 'Un piccolo studio di app: un pianificatore, un gioco di enigmi, un gioco di colori e una tavolozza, per il browser e Android.',
+      extEgenesio: 'egenesio.com',
+      extKofi: 'Ko-fi',
+      donate: 'Dona su Ko-fi ↗',
+      donateShort: 'Dona ↗',
+      themeToLight: 'Chiaro',
+      themeToDark: 'Scuro',
+      langLabel: 'Lingua',
+      themeLabel: 'Cambia tema',
+      linkWeb: 'Apri l’app ↗',
+      linkSource: 'Codice sorgente ↗',
+      linkApk: 'Scarica APK',
+      metaSlate: 'Pianificatore a blocchi orari · Web e Android',
+      metaSudoku: 'Griglia logica · Web e Android',
+      metaColor: 'Gioco di colori · Web e Android',
+      metaPalette: 'Generatore di palette · Web',
+      metaWayl: 'Registro musicale sociale · Self-hosted',
+      linkSite: 'Sito ↗',
+      metaHints: 'Strumento da riga di comando · Open source',
+      linkSetup: 'Guida all’installazione ↗',
+      back: '← Tutte le app',
+      privacyLink: 'Privacy',
+      termsLink: 'Termini',
+      privacyTitle: 'Informativa privacy',
+      termsTitle: 'Termini di servizio',
+      features: 'Cosa fa',
+      androidNote: 'Android: potrebbe essere necessario consentire l’installazione da questa fonte la prima volta.',
+      checking: 'Controllo l’ultima versione',
+      releasePage: 'pagina della release',
+      githubLatest: 'Ultima release su GitHub'
+    }
+  };
+
+  const LETTER_NAMES = 12; // matches the stagger rules in css/site.css
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function safeGet(key) { try { return localStorage.getItem(key); } catch (_) { return null; } }
+  function safeSet(key, value) { try { localStorage.setItem(key, value); } catch (_) { /* storage blocked */ } }
+  function sessionGet(key) { try { return sessionStorage.getItem(key); } catch (_) { return null; } }
+  function sessionSet(key, value) { try { sessionStorage.setItem(key, value); } catch (_) { /* ignore */ } }
+  function sessionDel(key) { try { sessionStorage.removeItem(key); } catch (_) { /* ignore */ } }
+  function $(id) { return document.getElementById(id); }
+  function currentLang() { return document.documentElement.lang === 'it' ? 'it' : 'en'; }
+  function findApp(slug) { return (window.APPS || []).find(a => a.slug === slug); }
+
+  // ---------- Language ----------
+  function setLang(lang) {
+    const t = STRINGS[lang] || STRINGS.en;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const value = t[el.dataset.i18n];
+      if (value !== undefined) el.textContent = value;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      el.setAttribute('aria-label', t[el.dataset.i18nAria]);
+    });
+    document.querySelectorAll('[data-lang]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+    });
+    paintTheme();
+    paintHomeTaglines(lang);
+    renderApp(lang);
+    renderLegal(lang);
+    safeSet('lang', lang);
+  }
+
+  // ---------- Theme (dark by default) ----------
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    safeSet('theme', theme);
+    paintTheme();
+  }
+
+  // The button names the mode it switches to: "Light" while dark, "Dark" while light.
+  function paintTheme() {
+    const btn = $('theme');
+    if (!btn) return;
+    const t = STRINGS[currentLang()];
+    const dark = document.documentElement.dataset.theme !== 'light';
+    btn.textContent = dark ? t.themeToLight : t.themeToDark;
+    btn.setAttribute('aria-label', t.themeLabel);
+  }
+
+  // Circle reveal from the click point. Falls back to an instant switch.
+  function switchTheme(event) {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    if (!document.startViewTransition || reducedMotion.matches) {
+      applyTheme(next);
+      return;
+    }
+    const x = event.clientX;
+    const y = event.clientY;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const transition = document.startViewTransition(() => applyTheme(next));
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    });
+  }
+
+  // ---------- Letters: each letter of a name can travel between the list and a page title ----------
+  function splitLetters(el, text) {
+    el.textContent = '';
+    el.setAttribute('aria-label', text);
+    [...text].forEach(ch => {
+      const s = document.createElement('span');
+      s.className = 'l';
+      s.setAttribute('aria-hidden', 'true');
+      s.textContent = ch;
+      el.appendChild(s);
+    });
+  }
+
+  // Only one name carries transition names at a time, so the names never clash.
+  function nameLetters(el) {
+    document.querySelectorAll('.l').forEach(s => { s.style.viewTransitionName = ''; });
+    [...el.querySelectorAll('.l')].slice(0, LETTER_NAMES).forEach((s, i) => {
+      s.style.viewTransitionName = 'vt-l' + i;
+    });
+  }
+
+  // ---------- Home list ----------
+  const prefetched = new Set();
+  function prefetchPage(path) {
+    if (prefetched.has(path)) return;
+    prefetched.add(path);
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.as = 'document';
+    link.href = path;
+    document.head.appendChild(link);
+  }
+
+  function buildHomeList() {
+    const list = $('app-list');
+    if (!list) return;
+    (window.APPS || []).forEach((app, i) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.className = 'app-row';
+      a.href = app.path;
+      a.dataset.slug = app.slug;
+      a.setAttribute('aria-label', app.name);
+
+      const num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = String(i + 1).padStart(2, '0');
+
+      const mid = document.createElement('span');
+      mid.className = 'row-mid';
+      const title = document.createElement('span');
+      title.className = 'row-title';
+      splitLetters(title, app.name);
+      const tag = document.createElement('span');
+      tag.className = 'row-tag';
+      tag.dataset.tagFor = app.slug;
+      mid.append(title, tag);
+
+      const arrow = document.createElement('span');
+      arrow.className = 'row-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '→';
+
+      a.append(num, mid, arrow);
+      a.addEventListener('click', () => nameLetters(title));
+      // Start loading the app page as soon as the reader points at it.
+      const warm = () => prefetchPage(app.path);
+      a.addEventListener('pointerenter', warm);
+      a.addEventListener('touchstart', warm, { passive: true });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  }
+
+  function paintHomeTaglines(lang) {
+    document.querySelectorAll('[data-tag-for]').forEach(el => {
+      const app = findApp(el.dataset.tagFor);
+      if (app) el.textContent = app.tagline[lang];
+    });
+  }
+
+  // Coming back from an app page: its letters travel back to that row.
+  function consumeBackArrival() {
+    const slug = sessionGet('vt-back');
+    if (!slug) return;
+    sessionDel('vt-back');
+    const title = document.querySelector('.app-row[data-slug="' + slug + '"] .row-title');
+    if (title) nameLetters(title);
+  }
+
+  // ---------- App pages ----------
+  function formatSize(bytes) {
+    return bytes ? (bytes / (1024 * 1024)).toFixed(1) + ' MB' : '';
+  }
+
+  function renderApp(lang) {
+    const app = findApp(document.body.dataset.app);
+    if (!app || !$('app-name')) return;
+    const title = $('app-name');
+    document.title = app.name + ' · Elisa Genesio';
+    splitLetters(title, app.name);
+    nameLetters(title);
+    $('app-tagline').textContent = app.tagline[lang];
+    $('dl-web').href = app.web;
+    const source = $('dl-source');
+    if (source) source.href = 'https://github.com/' + (app.source || app.repo);
+
+    const section = $('features-section');
+    const list = $('features');
+    if (section && list) {
+      const items = app.features ? app.features[lang] : null;
+      section.hidden = !items;
+      list.innerHTML = '';
+      (items || []).forEach(f => {
+        const li = document.createElement('li');
+        const h = document.createElement('h3');
+        const p = document.createElement('p');
+        h.textContent = f.t;
+        p.textContent = f.d;
+        li.append(h, p);
+        list.appendChild(li);
+      });
+    }
+    paintAppDownload(app, lang);
+  }
+
+  // Finds the newest .apk on the latest GitHub release. Cached for 10 minutes.
+  let apkState = null;
+  async function resolveApk(app) {
+    const cacheKey = 'apk:' + app.repo;
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+      if (cached && Date.now() - cached.at < 10 * 60 * 1000) return cached.data;
+    } catch (_) { /* storage unavailable */ }
+
+    const res = await fetch('https://api.github.com/repos/' + app.repo + '/releases/latest', {
+      headers: { Accept: 'application/vnd.github+json' }
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const rel = await res.json();
+    const apks = (rel.assets || []).filter(a => /\.apk$/i.test(a.name));
+    // Prefer a versioned file (e.g. app-1.2.apk) over a generic one.
+    apks.sort((a, b) => Number(/\d+\.\d+/.test(b.name)) - Number(/\d+\.\d+/.test(a.name)));
+    const data = {
+      version: rel.tag_name,
+      url: apks[0] ? apks[0].browser_download_url : null,
+      size: apks[0] ? apks[0].size : 0
+    };
+    try { sessionStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), data })); } catch (_) { /* ignore */ }
+    return data;
+  }
+
+  function paintAppDownload(app, lang) {
+    const btn = $('dl-apk');
+    const meta = $('dl-meta');
+    if (!btn || !meta) return;
+    const t = STRINGS[lang];
+    btn.href = 'https://github.com/' + app.repo + '/releases/latest';
+    btn.removeAttribute('download');
+    if (!apkState || apkState.status === 'loading') {
+      meta.textContent = t.checking;
+    } else if (apkState.status === 'failed') {
+      meta.textContent = t.githubLatest;
+    } else {
+      const d = apkState.data;
+      if (d.url) {
+        btn.href = d.url;
+        btn.setAttribute('download', '');
+        meta.textContent = d.version + ' · ' + formatSize(d.size);
+      } else {
+        meta.textContent = d.version + ' · ' + t.releasePage;
+      }
+    }
+  }
+
+  function loadAppApk() {
+    const app = findApp(document.body.dataset.app);
+    if (!app || app.apk === false || !$('dl-apk')) return;
+    apkState = { status: 'loading' };
+    paintAppDownload(app, currentLang());
+    resolveApk(app).then(data => {
+      apkState = { status: 'ready', data };
+      paintAppDownload(app, currentLang());
+    }).catch(() => {
+      apkState = { status: 'failed' };
+      paintAppDownload(app, currentLang());
+    });
+  }
+
+  // ---------- Legal pages (privacy and terms) ----------
+  function el(tag, cls) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    return node;
+  }
+
+  // Turns **bold** and [label](url) into nodes. Text is never parsed as HTML.
+  function inline(text) {
+    return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).filter(Boolean).map(part => {
+      if (part.startsWith('**')) {
+        const strong = el('strong');
+        strong.textContent = part.slice(2, -2);
+        return strong;
+      }
+      const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (link && /^(\/|https:\/\/)/.test(link[2])) {
+        const a = el('a');
+        a.textContent = link[1];
+        a.href = link[2];
+        if (link[2].startsWith('https://')) { a.target = '_blank'; a.rel = 'noopener'; }
+        return a;
+      }
+      return document.createTextNode(part);
+    });
+  }
+
+  function para(text) {
+    const p = el('p');
+    p.append(...inline(text));
+    return p;
+  }
+
+  function renderLegal(lang) {
+    const kind = document.body.dataset.legal;
+    const app = findApp(document.body.dataset.app);
+    const docs = window.LEGAL_DOC && window.LEGAL_DOC[kind];
+    const doc = docs && docs[lang];
+    if (!kind || !app || !doc || !$('legal-body')) return;
+    const t = STRINGS[lang] || STRINGS.en;
+    const heading = kind === 'privacy' ? t.privacyTitle : t.termsTitle;
+    document.title = heading + ' · ' + app.name + ' · Elisa Genesio';
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.content = doc.description;
+    $('legal-title').textContent = heading;
+    $('legal-updated').textContent = doc.updated;
+
+    const body = $('legal-body');
+    body.innerHTML = '';
+    doc.intro.forEach(text => body.appendChild(para(text)));
+    doc.sections.forEach(section => {
+      const block = el('section', 'legal-section');
+      const h = el('h2');
+      h.textContent = section.title;
+      block.appendChild(h);
+      section.blocks.forEach(item => {
+        if (Array.isArray(item)) {
+          const list = el('ul');
+          item.forEach(entry => {
+            const li = el('li');
+            li.append(...inline(entry));
+            list.appendChild(li);
+          });
+          block.appendChild(list);
+        } else {
+          block.appendChild(para(item));
+        }
+      });
+      body.appendChild(block);
+    });
+  }
+
+  // ---------- Start ----------
+  function init() {
+    applyTheme(safeGet('theme') === 'light' ? 'light' : 'dark');
+    buildHomeList();
+
+    const storedLang = safeGet('lang');
+    const browserItalian = (navigator.language || '').startsWith('it');
+    setLang(storedLang || document.body.dataset.defaultLang || (browserItalian ? 'it' : 'en'));
+
+    document.querySelectorAll('[data-lang]').forEach(btn => {
+      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+    });
+    $('theme').addEventListener('click', switchTheme);
+
+    if (document.body.dataset.page === 'home') {
+      consumeBackArrival();
+    } else {
+      const back = $('back-link');
+      if (back) back.addEventListener('click', () => sessionSet('vt-back', document.body.dataset.app));
+      loadAppApk();
+    }
+  }
+
+  init();
+})();
