@@ -2,7 +2,7 @@
 :root {
     --bg: #0a0a0a;
     --line: rgba(255, 255, 255, 0.07);
-    --green: #8E93CB;
+    --green: #8FD19E;
     --white: #efefef;
     --mid: #888;
     --dim: #555;
@@ -13,7 +13,7 @@
 [data-theme="light"] {
     --bg: #fafafa;
     --line: rgba(0, 0, 0, 0.08);
-    --green: #8E93CB;
+    --green: #8FD19E;
     --white: #1a1a1a;
     --mid: #555;
     --dim: #888;
