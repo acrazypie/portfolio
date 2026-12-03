@@ -380,3 +380,57 @@
         transition: none !important;
     }
 }
+
+/* ─── CASE STUDY: the live site and source buttons ──────────── */
+.hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 1.75rem;
+}
+.hero__cta .cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 48px;
+    padding: 0.6rem 1.25rem;
+    border: 2px solid var(--line-hi);
+    border-radius: 14px;
+    background: var(--paper);
+    color: var(--white);
+    font-family: var(--syne);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: none;
+    box-shadow: 0 5px 0 var(--edge-3d), 0 10px 18px rgba(0, 0, 0, 0.22);
+}
+.hero__cta .cta-link .icon { color: var(--green); }
+.hero__cta .cta-link:hover {
+    background: var(--accent-fill);
+    border-color: var(--accent-fill);
+    color: var(--accent-ink);
+}
+.hero__cta .cta-link:hover .icon { color: var(--accent-ink); }
+
+/* ─── CASE STUDY: the "all projects" button ─────────────────── */
+.cs-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--line-hi);
+    border-radius: 14px;
+    background: var(--paper);
+    color: var(--white);
+    font-family: var(--syne);
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 5px 0 var(--edge-3d), 0 10px 18px rgba(0, 0, 0, 0.22);
+}
+.cs-back:hover {
+    background: var(--accent-fill);
+    border-color: var(--accent-fill);
+    color: var(--accent-ink);
+}
