@@ -1629,6 +1629,7 @@ footer span:first-child {
 /* ─── APPS BUTTON on the main page: a green button under the hero icons ─── */
 .apps-button {
     display: inline-flex;
+    align-self: flex-start;
     align-items: center;
     gap: 0.5rem;
     margin-top: 1.25rem;
