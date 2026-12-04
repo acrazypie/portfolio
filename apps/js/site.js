@@ -695,23 +695,24 @@
     const pill = dock.querySelector('.dock__pill');
     const current = dock.querySelector('.dock__item[aria-current="page"]');
     if (!pill || !current) return;
-    // Coming from another page: start the pill where it was when the link was clicked, then glide.
+    const left = current.offsetLeft + 'px', width = current.offsetWidth + 'px';
+    // Coming from another page: the pill was at the clicked link's place, so glide from there.
+    let from = null;
     const raw = sessionStorage.getItem('dockFrom');
-    if (raw) {
-      sessionStorage.removeItem('dockFrom');
-      try {
-        const from = JSON.parse(raw);
-        if (from.to === location.pathname && from.left) {
-          dock.classList.remove('dock--ready');
-          pill.style.left = from.left;
-          pill.style.width = from.width;
-          void pill.offsetWidth;
-        }
-      } catch (e) { /* ignore a stale or broken value */ }
-    }
-    pill.style.left = current.offsetLeft + 'px';
-    pill.style.width = current.offsetWidth + 'px';
+    sessionStorage.removeItem('dockFrom');
+    try {
+      const f = raw && JSON.parse(raw);
+      if (f && f.to === location.pathname && f.left) from = f;
+    } catch (e) { /* ignore a stale or broken value */ }
+    pill.style.left = left;
+    pill.style.width = width;
     dock.classList.add('dock--ready');
+    if (from) {
+      pill.animate(
+        [{ left: from.left, width: from.width }, { left: left, width: width }],
+        { duration: 500, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+    }
   }
 
   function rememberDock(e) {
