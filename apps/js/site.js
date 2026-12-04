@@ -370,13 +370,21 @@
   }
 
   // ---------- Theme (dark by default) ----------
-  function applyTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    safeSet('theme', theme);
+  // Theme: light, dark, or system (follows the device). The stored value is the choice.
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const NEXT_THEME = { light: 'dark', dark: 'system', system: 'light' };
+  function currentPref() { return document.documentElement.dataset.pref || 'system'; }
+  function resolveTheme(pref) { return pref === 'system' ? (systemDark.matches ? 'dark' : 'light') : pref; }
+  function applyTheme(pref) {
+    document.documentElement.dataset.pref = pref;
+    document.documentElement.dataset.theme = resolveTheme(pref);
+    safeSet('theme', pref);
     paintTheme();
   }
+  systemDark.addEventListener('change', () => {
+    if (currentPref() === 'system') document.documentElement.dataset.theme = resolveTheme('system');
+  });
 
-  // The button names the mode it switches to: "Light" while dark, "Dark" while light.
   function paintTheme() {
     const btn = $('theme');
     if (!btn) return;
@@ -386,7 +394,7 @@
 
   // Circle reveal from the click point. Falls back to an instant switch.
   function switchTheme(event) {
-    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    const next = NEXT_THEME[currentPref()];
     if (!document.startViewTransition || reducedMotion.matches) {
       applyTheme(next);
       return;
@@ -726,7 +734,8 @@
   }
 
   function init() {
-    applyTheme(safeGet('theme') === 'dark' ? 'dark' : 'light');
+    const storedTheme = safeGet('theme');
+    applyTheme(['light', 'dark', 'system'].includes(storedTheme) ? storedTheme : 'system');
     buildHomeList();
 
     const allowed = allowedLangs();
