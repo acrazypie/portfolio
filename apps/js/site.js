@@ -733,6 +733,36 @@
     });
   }
 
+  // Other browsers: fetch the pages in the background so a click finds them ready.
+  const SITE_PAGES = ["/", "/apps", "/about", "/contacts", "/apps/wayl/case", "/apps/sudoku", "/apps/sudoku/privacy", "/apps/sudoku/terms", "/apps/color", "/apps/color/privacy", "/apps/color/terms", "/apps/palette", "/apps/palette/privacy", "/apps/palette/terms", "/apps/slate", "/apps/slate/privacy", "/apps/slate/terms", "/apps/hints", "/apps/hints/privacy", "/apps/hints/terms", "/apps/wayl", "/apps/wayl/privacy", "/apps/wayl/terms"];
+  function prefetchSite() {
+    SITE_PAGES.forEach(path => {
+      if (path !== location.pathname) prefetchPage(path);
+    });
+  }
+
+  // Loading screen (home page only): plays the GIF once per session, then fades it out.
+  function startIntro() {
+    const intro = document.getElementById('intro');
+    if (!intro) return;
+    if (document.documentElement.classList.contains('no-intro')) { intro.remove(); return; }
+    const img = intro.querySelector('img');
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      try { sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
+      intro.classList.add('done');
+      setTimeout(() => intro.remove(), 450);
+    };
+    let timer = null;
+    const begin = () => { if (!timer) timer = setTimeout(finish, 7900); };  // the GIF is 7.9 s long
+    img.addEventListener('load', begin);
+    img.addEventListener('error', finish);
+    if (img.complete && img.naturalWidth) begin();
+    setTimeout(finish, 12000);  // never hold the page longer than this, even on a slow connection
+  }
+
   function init() {
     const storedTheme = safeGet('theme');
     applyTheme(['light', 'dark', 'system'].includes(storedTheme) ? storedTheme : 'system');
@@ -745,6 +775,8 @@
     buildLangMenus(allowed);
     setLang(pick || allowed[0]);
     window.addEventListener('resize', placeDock);
+    prefetchSite();
+    startIntro();
     if (document.fonts) document.fonts.ready.then(placeDock);
 
     $('theme').addEventListener('click', switchTheme);
