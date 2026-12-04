@@ -733,6 +733,14 @@
     });
   }
 
+  // Other browsers: fetch the pages in the background so a click finds them ready.
+  const SITE_PAGES = ["/", "/apps", "/about", "/contacts", "/apps/wayl/case", "/apps/sudoku", "/apps/sudoku/privacy", "/apps/sudoku/terms", "/apps/color", "/apps/color/privacy", "/apps/color/terms", "/apps/palette", "/apps/palette/privacy", "/apps/palette/terms", "/apps/slate", "/apps/slate/privacy", "/apps/slate/terms", "/apps/hints", "/apps/hints/privacy", "/apps/hints/terms", "/apps/wayl", "/apps/wayl/privacy", "/apps/wayl/terms"];
+  function prefetchSite() {
+    SITE_PAGES.forEach(path => {
+      if (path !== location.pathname) prefetchPage(path);
+    });
+  }
+
   function init() {
     const storedTheme = safeGet('theme');
     applyTheme(['light', 'dark', 'system'].includes(storedTheme) ? storedTheme : 'system');
@@ -745,6 +753,7 @@
     buildLangMenus(allowed);
     setLang(pick || allowed[0]);
     window.addEventListener('resize', placeDock);
+    prefetchSite();
     if (document.fonts) document.fonts.ready.then(placeDock);
 
     $('theme').addEventListener('click', switchTheme);
