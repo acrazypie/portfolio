@@ -564,7 +564,7 @@
   }
 
   function init() {
-    applyTheme(safeGet('theme') === 'light' ? 'light' : 'dark');
+    applyTheme(safeGet('theme') === 'dark' ? 'dark' : 'light');
     buildHomeList();
 
     const allowed = allowedLangs();
