@@ -63,14 +63,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Donate, language and theme share one pill height. */
 .donate, .theme-btn, .lang-toggle {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  height: 40px; padding: 0 16px; border-radius: var(--radius-pill);
+  height: 44px; padding: 0 16px; border-radius: var(--radius-pill);
   border: 1.5px solid var(--line); background: transparent; color: var(--text);
   font: 600 14px/1 Inter, system-ui, sans-serif; white-space: nowrap;
   transition: background-color .2s, color .2s;
 }
 .donate:hover, .theme-btn:hover, .lang-toggle:hover, .lang-toggle[aria-expanded="true"] { background: var(--text); color: var(--bg); }
 .donate .cup { flex: 0 0 auto; }
-.theme-btn { width: 40px; height: 40px; padding: 0; border-radius: 999px; }
+.theme-btn { width: 44px; height: 44px; padding: 0; border-radius: 999px; }
 .theme-icon { display: inline-flex; width: 16px; height: 16px; }
 .theme-icon svg { width: 16px; height: 16px; }
 .globe { flex: 0 0 auto; }
