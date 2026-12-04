@@ -754,6 +754,18 @@
     document.addEventListener('click', () => {
       document.querySelectorAll('.lang-menu.show').forEach(m => m.classList.remove('show'));
     });
+    // Escape closes an open language menu and returns focus to its toggle.
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      document.querySelectorAll('.lang-wrap').forEach(wrap => {
+        const toggle = wrap.querySelector('.lang-toggle');
+        const menu = wrap.querySelector('.lang-menu');
+        if (!toggle || !menu || !menu.classList.contains('show')) return;
+        menu.classList.remove('show');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      });
+    });
   }
 
   // Other browsers: fetch the pages in the background so a click finds them ready.
