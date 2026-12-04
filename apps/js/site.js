@@ -3,10 +3,27 @@
   // Interface strings. Every key must exist in both languages.
   const STRINGS = {
     en: {
-      navHome: 'Home',
-      navWork: 'Work',
-      navAbout: 'About',
-      navContact: 'Contact',
+      navHome: "Home",
+      navApps: "Apps",
+      navAbout: "About",
+      navContacts: "Contacts",
+      heroApps: "apps →",
+      heroGithub: "GitHub Profile",
+      aboutTitle: "About",
+      stackTitle: "Stack",
+      contactEmail: "Email",
+      heroTag: "developer · italy · 2026",
+      heroDesc: "Builder of small things.<br>Always curious, always caffeinated.",
+      aboutP1: "Developer with a tendency to go deep into rabbit holes. I build things to <strong>learn</strong> — and I learn by breaking things first.",
+      aboutP2: "Passionate about Python, web development, and anything that makes a computer do something <strong>interesting</strong>. From steganography tools to REST APIs, each project is an excuse to explore a new technology.",
+      contactsHeading: "Contact<br><em>me.</em>",
+      contactsSub: "Direct lines and social profiles.",
+      contactGithub: "GitHub",
+      contactLinkedin: "LinkedIn",
+      contactInstagram: "Instagram",
+      contactKofi: "Ko-fi",
+      footerCredit: "Elisa Genesio · egenesio.com",
+      footerCopyright: "© 2026 · all rights reserved",
       bio: 'A small studio of apps: a planner, a puzzle, a game and a palette, for the browser and Android.',
       extEgenesio: 'egenesio.com',
       extKofi: 'Ko-fi',
@@ -39,10 +56,27 @@
       githubLatest: 'Latest release on GitHub'
     },
     it: {
-      navHome: 'Home',
-      navWork: 'Lavori',
-      navAbout: 'Info',
-      navContact: 'Contatti',
+      navHome: "Home",
+      navApps: "App",
+      navAbout: "Chi sono",
+      navContacts: "Contatti",
+      heroApps: "app →",
+      heroGithub: "GitHub Profile",
+      aboutTitle: "Chi sono",
+      stackTitle: "Stack",
+      contactEmail: "Email",
+      heroTag: "sviluppatrice · italia · 2026",
+      heroDesc: "Costruttrice di piccole cose.<br>Sempre curiosa, sempre caffeinata.",
+      aboutP1: "Sviluppatrice con la tendenza a esplorare a fondo i dettagli. Costruisco cose per <strong>imparare</strong> e imparo rompendo le cose per prima.",
+      aboutP2: "Appassionata di Python, sviluppo web e di qualsiasi cosa che faccia fare qualcosa di <strong>interessante</strong> a un computer. Dagli strumenti di steganografia alle API REST, ogni progetto è un'occasione per esplorare una nuova tecnologia.",
+      contactsHeading: "Contattami<br><em>pure.</em>",
+      contactsSub: "Contatti diretti e profili social.",
+      contactGithub: "GitHub",
+      contactLinkedin: "LinkedIn",
+      contactInstagram: "Instagram",
+      contactKofi: "Ko-fi",
+      footerCredit: "Elisa Genesio · egenesio.com",
+      footerCopyright: "© 2026 · tutti i diritti riservati",
       bio: 'Un piccolo studio di app: un pianificatore, un gioco di enigmi, un gioco di colori e una tavolozza, per il browser e Android.',
       extEgenesio: 'egenesio.com',
       extKofi: 'Ko-fi',
@@ -75,10 +109,27 @@
       githubLatest: 'Ultima release su GitHub'
     },
     de: {
-      navHome: 'Start',
-      navWork: 'Arbeiten',
-      navAbout: 'Über mich',
-      navContact: 'Kontakt',
+      navHome: "Start",
+      navApps: "Apps",
+      navAbout: "Über mich",
+      navContacts: "Kontakt",
+      heroApps: "apps →",
+      heroGithub: "GitHub Profile",
+      aboutTitle: "Über mich",
+      stackTitle: "Technologien",
+      contactEmail: "E-Mail",
+      heroTag: "entwicklerin · italien · 2026",
+      heroDesc: "Erbauerin kleiner Dinge.<br>Immer neugierig, immer koffeiniert.",
+      aboutP1: "Entwicklerin mit einer Neigung, in tiefe Kaninchenlöcher zu graben. Ich baue Dinge zum <strong>Lernen</strong> — und ich lerne, indem ich zuerst Dinge kaputtmache.",
+      aboutP2: "Leidenschaftlich interessiert an Python, Webentwicklung und allem, das einem Computer etwas <strong>Interessantes</strong> zu tun bringt. Von Steganographie-Tools bis zu REST-APIs ist jedes Projekt eine Entschuldigung, eine neue Technologie zu erkunden.",
+      contactsHeading: "Kontaktier<br><em>mich.</em>",
+      contactsSub: "Direkte Kontakte und Social-Profile.",
+      contactGithub: "GitHub",
+      contactLinkedin: "LinkedIn",
+      contactInstagram: "Instagram",
+      contactKofi: "Ko-fi",
+      footerCredit: "Elisa Genesio · egenesio.com",
+      footerCopyright: "© 2026 · alle Rechte vorbehalten",
       bio: 'Ein kleines App-Studio: ein Planer, ein Rätsel, ein Farbspiel und eine Palette, für den Browser und Android.',
       extEgenesio: 'egenesio.com',
       extKofi: 'Ko-fi',
@@ -111,10 +162,27 @@
       githubLatest: 'Neueste Version auf GitHub'
     },
     fr: {
-      navHome: 'Accueil',
-      navWork: 'Projets',
-      navAbout: 'À propos',
-      navContact: 'Contact',
+      navHome: "Accueil",
+      navApps: "Apps",
+      navAbout: "À propos",
+      navContacts: "Contacts",
+      heroApps: "apps →",
+      heroGithub: "GitHub Profile",
+      aboutTitle: "À propos",
+      stackTitle: "Technologies",
+      contactEmail: "Email",
+      heroTag: "développeuse · italie · 2026",
+      heroDesc: "Créatrice de petites choses.<br>Toujours curieuse, toujours caféinée.",
+      aboutP1: "Développeuse avec une tendance à explorer les terriers des lapins. Je construis des choses pour <strong>apprendre</strong> — et j'apprends en cassant d'abord les choses.",
+      aboutP2: "Passionnée par Python, le développement web et tout ce qui fait faire quelque chose d'<strong>intéressant</strong> à un ordinateur. Des outils de stéganographie aux API REST, chaque projet est une excuse pour explorer une nouvelle technologie.",
+      contactsHeading: "Contactez<br><em>moi.</em>",
+      contactsSub: "Contacts directs et réseaux sociaux.",
+      contactGithub: "GitHub",
+      contactLinkedin: "LinkedIn",
+      contactInstagram: "Instagram",
+      contactKofi: "Ko-fi",
+      footerCredit: "Elisa Genesio · egenesio.com",
+      footerCopyright: "© 2026 · tous droits réservés",
       bio: 'Un petit studio d’applications : un planificateur, un casse-tête, un jeu de couleurs et une palette, pour le navigateur et Android.',
       extEgenesio: 'egenesio.com',
       extKofi: 'Ko-fi',
@@ -147,10 +215,27 @@
       githubLatest: 'Dernière version sur GitHub'
     },
     es: {
-      navHome: 'Inicio',
-      navWork: 'Trabajos',
-      navAbout: 'Sobre mí',
-      navContact: 'Contacto',
+      navHome: "Inicio",
+      navApps: "Apps",
+      navAbout: "Sobre mí",
+      navContacts: "Contacto",
+      heroApps: "apps →",
+      heroGithub: "GitHub Profile",
+      aboutTitle: "Sobre mí",
+      stackTitle: "Tecnologías",
+      contactEmail: "Email",
+      heroTag: "desarrolladora · italia · 2026",
+      heroDesc: "Constructora de cosas pequeñas.<br>Siempre curiosa, siempre cafeinada.",
+      aboutP1: "Desarrolladora con tendencia a profundizar en madrigueras. Construyo cosas para <strong>aprender</strong> — y aprendo rompiendo cosas primero.",
+      aboutP2: "Apasionada por Python, desarrollo web y cualquier cosa que haga que una computadora haga algo <strong>interesante</strong>. Desde herramientas de esteganografía hasta API REST, cada proyecto es una excusa para explorar una nueva tecnología.",
+      contactsHeading: "Contacta<br><em>conmigo.</em>",
+      contactsSub: "Contactos directos y perfiles sociales.",
+      contactGithub: "GitHub",
+      contactLinkedin: "LinkedIn",
+      contactInstagram: "Instagram",
+      contactKofi: "Ko-fi",
+      footerCredit: "Elisa Genesio · egenesio.com",
+      footerCopyright: "© 2026 · todos los derechos reservados",
       bio: 'Un pequeño estudio de apps: un planificador, un rompecabezas, un juego de colores y una paleta, para el navegador y Android.',
       extEgenesio: 'egenesio.com',
       extKofi: 'Ko-fi',
@@ -183,10 +268,27 @@
       githubLatest: 'Última versión en GitHub'
     },
     ja: {
-      navHome: 'ホーム',
-      navWork: '仕事',
-      navAbout: '紹介',
-      navContact: '連絡先',
+      navHome: "ホーム",
+      navApps: "アプリ",
+      navAbout: "紹介",
+      navContacts: "連絡先",
+      heroApps: "アプリ →",
+      heroGithub: "GitHub Profile",
+      aboutTitle: "紹介",
+      stackTitle: "技術",
+      contactEmail: "メール",
+      heroTag: "デベロッパー · イタリア · 2026",
+      heroDesc: "小さなものを作る人。<br>常に的好奇心旺盛で、常にカフェイン摂取。",
+      aboutP1: "ウサギの穴を深く掘り下げる傾向のあるデベロッパー。<strong>学ぶ</strong>ために物を構築します — と、まず物を壊すことで学びます。",
+      aboutP2: "Python、Web開発、そしてコンピュータに<strong>興味深い</strong>ことをさせるあらゆることに情熱を持っています。ステガノグラフィツールからREST APIまで、各プロジェクトは新しいテクノロジーを探索する言い訳です。",
+      contactsHeading: "連絡先<br><em>コンタクト。</em>",
+      contactsSub: "ダイレクト連絡先とソーシャルプロフィール。",
+      contactGithub: "GitHub",
+      contactLinkedin: "LinkedIn",
+      contactInstagram: "Instagram",
+      contactKofi: "Ko-fi",
+      footerCredit: "Elisa Genesio · egenesio.com",
+      footerCopyright: "© 2026 · すべての著作権を保有",
       bio: '小さなアプリのスタジオ：プランナー、パズル、色のゲーム、パレットを、ブラウザとAndroidで。',
       extEgenesio: 'egenesio.com',
       extKofi: 'Ko-fi',
@@ -245,6 +347,10 @@
       const value = t[el.dataset.i18n];
       if (value !== undefined) el.textContent = value;
     });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const value = t[el.dataset.i18nHtml];
+      if (value !== undefined) el.innerHTML = value;
+    });
     document.querySelectorAll('[data-i18n-aria]').forEach(el => {
       el.setAttribute('aria-label', t[el.dataset.i18nAria]);
     });
@@ -256,6 +362,8 @@
     if (themeBtn) themeBtn.setAttribute('aria-label', t.themeLabel);
     paintTheme();
     paintHomeTaglines(lang);
+    placeDock();
+    applyCopy(lang);
     renderApp(lang);
     renderLegal(lang);
     safeSet('lang', lang);
@@ -556,6 +664,34 @@
     });
   }
 
+  // ---------- Long copy for pages that keep their text in lang/<code>.json (the case study) ----------
+  const copyCache = {};
+  function applyCopy(lang) {
+    if (!document.body.dataset.copy) return;
+    const loaded = copyCache[lang]
+      ? Promise.resolve(copyCache[lang])
+      : fetch('/lang/' + lang + '.json').then(r => (r.ok ? r.json() : null)).then(j => (copyCache[lang] = j));
+    loaded.then(copy => {
+      if (!copy || document.documentElement.lang !== lang) return;
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const value = copy[el.dataset.i18nHtml];
+        if (value !== undefined) el.innerHTML = value;
+      });
+    }).catch(() => { /* keep the English text */ });
+  }
+
+  // ---------- Dock: the green pill sits behind the current page; it glides between pages ----------
+  function placeDock() {
+    const dock = document.querySelector('.dock');
+    if (!dock) return;
+    const pill = dock.querySelector('.dock__pill');
+    const current = dock.querySelector('.dock__item[aria-current="page"]');
+    if (!pill || !current) return;
+    pill.style.left = current.offsetLeft + 'px';
+    pill.style.width = current.offsetWidth + 'px';
+    dock.classList.add('dock--ready');
+  }
+
   // ---------- Start ----------
   // The language dropdown: one toggle with a globe, one menu of codes (no flags).
   function buildLangMenus(allowed) {
@@ -599,6 +735,8 @@
     const pick = [storedLang, document.body.dataset.defaultLang, browser].find(l => allowed.includes(l));
     buildLangMenus(allowed);
     setLang(pick || allowed[0]);
+    window.addEventListener('resize', placeDock);
+    if (document.fonts) document.fonts.ready.then(placeDock);
 
     $('theme').addEventListener('click', switchTheme);
 
