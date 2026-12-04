@@ -239,6 +239,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 ::view-transition-group(dock-pill) { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
 
 /* ─── HOME: hero only, no scrolling ─── */
+/* Loading screen: the GIF plays once per session, then fades out. */
+.intro { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: var(--bg); transition: opacity .45s var(--ease); }
+.intro img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.intro.done { opacity: 0; pointer-events: none; }
+.no-intro .intro { display: none; }
+
 body.hero-page, body.fit-page { height: 100vh; height: 100dvh; overflow: hidden; }
 .fit-page .shell { height: 100%; }
 .fit-page .page { min-height: 0; overflow: hidden; padding-bottom: 112px; }
