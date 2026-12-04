@@ -230,13 +230,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .dock__pill {
   position: absolute; top: 4px; bottom: 4px; left: 0; width: 0;
   border-radius: var(--radius-pill); background: var(--accent);
-  view-transition-name: dock-pill; pointer-events: none;
+  pointer-events: none;
 }
 .dock--ready .dock__pill { transition: left .5s var(--ease), width .5s var(--ease); }
 .dock__item { position: relative; z-index: 1; }
 .dock__item[aria-current="page"], .dock__item[aria-current="page"]:hover { background: transparent; color: var(--accent-ink); }
 .dock__item[aria-current="page"]:hover { box-shadow: none; }
-::view-transition-group(dock-pill) { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
 
 /* ─── HOME: hero only, no scrolling ─── */
 /* Loading screen: the GIF plays once per session, then fades out. */
