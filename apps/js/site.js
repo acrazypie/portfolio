@@ -695,9 +695,31 @@
     const pill = dock.querySelector('.dock__pill');
     const current = dock.querySelector('.dock__item[aria-current="page"]');
     if (!pill || !current) return;
+    // Coming from another page: start the pill where it was when the link was clicked, then glide.
+    const raw = sessionStorage.getItem('dockFrom');
+    if (raw) {
+      sessionStorage.removeItem('dockFrom');
+      try {
+        const from = JSON.parse(raw);
+        if (from.to === location.pathname && from.left) {
+          dock.classList.remove('dock--ready');
+          pill.style.left = from.left;
+          pill.style.width = from.width;
+          void pill.offsetWidth;
+        }
+      } catch (e) { /* ignore a stale or broken value */ }
+    }
     pill.style.left = current.offsetLeft + 'px';
     pill.style.width = current.offsetWidth + 'px';
     dock.classList.add('dock--ready');
+  }
+
+  function rememberDock(e) {
+    const pill = document.querySelector('.dock__pill');
+    if (!pill) return;
+    sessionStorage.setItem('dockFrom', JSON.stringify({
+      to: e.currentTarget.getAttribute('href'), left: pill.style.left, width: pill.style.width
+    }));
   }
 
   // ---------- Start ----------
@@ -753,6 +775,8 @@
     buildLangMenus(allowed);
     setLang(pick || allowed[0]);
     window.addEventListener('resize', placeDock);
+    document.querySelectorAll('.dock__item').forEach(a => a.addEventListener('click', rememberDock));
+    document.addEventListener('prerenderingchange', placeDock);  // a prerendered page is shown later
     prefetchSite();
     if (document.fonts) document.fonts.ready.then(placeDock);
 
