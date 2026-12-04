@@ -510,7 +510,7 @@
     const app = findApp(document.body.dataset.app);
     if (!app || !$('app-name')) return;
     const title = $('app-name');
-    document.title = app.name + ' · Elisa Genesio';
+    document.title = 'eg | apps | ' + app.name.toLowerCase();
     splitLetters(title, app.name);
     nameLetters(title);
     $('app-tagline').textContent = app.tagline[lang];
@@ -641,7 +641,7 @@
     if (!kind || !app || !doc || !$('legal-body')) return;
     const t = STRINGS[lang] || STRINGS.en;
     const heading = kind === 'privacy' ? t.privacyTitle : t.termsTitle;
-    document.title = heading + ' · ' + app.name + ' · Elisa Genesio';
+    document.title = 'eg | apps | ' + app.name.toLowerCase() + ' | ' + kind;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.content = doc.description;
     $('legal-title').textContent = heading;
