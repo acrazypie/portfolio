@@ -3,6 +3,10 @@
   // Interface strings. Every key must exist in both languages.
   const STRINGS = {
     en: {
+      navHome: 'Home',
+      navWork: 'Work',
+      navAbout: 'About',
+      navContact: 'Contact',
       bio: 'A small studio of apps: a planner, a puzzle, a game and a palette, for the browser and Android.',
       extEgenesio: 'egenesio.com',
       extKofi: 'Ko-fi',
@@ -35,6 +39,10 @@
       githubLatest: 'Latest release on GitHub'
     },
     it: {
+      navHome: 'Home',
+      navWork: 'Lavori',
+      navAbout: 'Info',
+      navContact: 'Contatti',
       bio: 'Un piccolo studio di app: un pianificatore, un gioco di enigmi, un gioco di colori e una tavolozza, per il browser e Android.',
       extEgenesio: 'egenesio.com',
       extKofi: 'Ko-fi',
@@ -67,6 +75,10 @@
       githubLatest: 'Ultima release su GitHub'
     },
     de: {
+      navHome: 'Start',
+      navWork: 'Arbeiten',
+      navAbout: 'Über mich',
+      navContact: 'Kontakt',
       bio: 'Ein kleines App-Studio: ein Planer, ein Rätsel, ein Farbspiel und eine Palette, für den Browser und Android.',
       extEgenesio: 'egenesio.com',
       extKofi: 'Ko-fi',
@@ -99,6 +111,10 @@
       githubLatest: 'Neueste Version auf GitHub'
     },
     fr: {
+      navHome: 'Accueil',
+      navWork: 'Projets',
+      navAbout: 'À propos',
+      navContact: 'Contact',
       bio: 'Un petit studio d’applications : un planificateur, un casse-tête, un jeu de couleurs et une palette, pour le navigateur et Android.',
       extEgenesio: 'egenesio.com',
       extKofi: 'Ko-fi',
@@ -131,6 +147,10 @@
       githubLatest: 'Dernière version sur GitHub'
     },
     es: {
+      navHome: 'Inicio',
+      navWork: 'Trabajos',
+      navAbout: 'Sobre mí',
+      navContact: 'Contacto',
       bio: 'Un pequeño estudio de apps: un planificador, un rompecabezas, un juego de colores y una paleta, para el navegador y Android.',
       extEgenesio: 'egenesio.com',
       extKofi: 'Ko-fi',
@@ -163,6 +183,10 @@
       githubLatest: 'Última versión en GitHub'
     },
     ja: {
+      navHome: 'ホーム',
+      navWork: '仕事',
+      navAbout: '紹介',
+      navContact: '連絡先',
       bio: '小さなアプリのスタジオ：プランナー、パズル、色のゲーム、パレットを、ブラウザとAndroidで。',
       extEgenesio: 'egenesio.com',
       extKofi: 'Ko-fi',
@@ -544,6 +568,8 @@
         const li = document.createElement('li');
         li.dataset.lang = code;
         li.setAttribute('role', 'option');
+        li.tabIndex = 0;
+        li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.click(); } });
         li.textContent = code.toUpperCase();
         li.addEventListener('click', () => {
           setLang(code);

@@ -215,3 +215,44 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .legal-links a { color: var(--mid); }
 .legal-links a:hover { color: var(--text); }
 
+
+/* ─── LANGUAGES: six pills in a row, the chosen one filled with the accent ─── */
+.lang-toggle { display: none; }
+.lang-menu {
+  display: flex; position: static; gap: 4px; min-width: 0; padding: 0;
+  background: none; border: 0; border-radius: 0; list-style: none;
+}
+.lang-menu li {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 36px; min-width: 40px; padding: 0 10px;
+  border: 1.5px solid var(--line); border-radius: var(--radius-pill);
+  font: 600 13px/1 Inter, system-ui, sans-serif; color: var(--text); background: transparent;
+}
+.lang-menu li[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.lang-menu li:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+.lang-menu li[aria-selected="true"]:hover { background: var(--accent); border-color: var(--text); color: var(--accent-ink); }
+
+/* ─── DOCK: a floating pill at the bottom. Labels on desktop, icons on phones. ─── */
+.dock {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 40;
+  display: flex; align-items: center; gap: 4px; height: 52px; padding: 4px;
+  border: 1.5px solid var(--line); border-radius: var(--radius-pill); background: var(--bg);
+}
+.dock__item {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 18px; border-radius: var(--radius-pill);
+  font: 600 14px/1 Inter, system-ui, sans-serif; color: var(--text); white-space: nowrap;
+  transition: background-color .2s, color .2s;
+}
+.dock__item:hover { background: var(--text); color: var(--bg); }
+.dock__item[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+.dock__item[aria-current="page"]:hover { box-shadow: inset 0 0 0 1.5px var(--text); }
+.dock__item svg { flex: 0 0 auto; }
+/* Keep the dock clear of the footer */
+.shell:has(.dock) .foot { padding-bottom: 104px; }
+@media (max-width: 699px) {
+  .dock { bottom: 16px; }
+  .dock__item { width: 52px; padding: 0; }
+  .dock__item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .shell:has(.dock) .foot { padding-bottom: 96px; }
+}
