@@ -363,6 +363,7 @@
     paintTheme();
     paintHomeTaglines(lang);
     placeDock();
+    applyCopy(lang);
     renderApp(lang);
     renderLegal(lang);
     safeSet('lang', lang);
@@ -661,6 +662,22 @@
       });
       body.appendChild(block);
     });
+  }
+
+  // ---------- Long copy for pages that keep their text in lang/<code>.json (the case study) ----------
+  const copyCache = {};
+  function applyCopy(lang) {
+    if (!document.body.dataset.copy) return;
+    const loaded = copyCache[lang]
+      ? Promise.resolve(copyCache[lang])
+      : fetch('/lang/' + lang + '.json').then(r => (r.ok ? r.json() : null)).then(j => (copyCache[lang] = j));
+    loaded.then(copy => {
+      if (!copy || document.documentElement.lang !== lang) return;
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const value = copy[el.dataset.i18nHtml];
+        if (value !== undefined) el.innerHTML = value;
+      });
+    }).catch(() => { /* keep the English text */ });
   }
 
   // ---------- Dock: the green pill sits behind the current page; it glides between pages ----------
