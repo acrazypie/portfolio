@@ -215,44 +215,45 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .legal-links a { color: var(--mid); }
 .legal-links a:hover { color: var(--text); }
 
+/* ─── DOCK: a floating pill. The green pill is one element that moves between pages. ─── */
+.dock { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 40; }
+.dock__pill {
+  position: absolute; top: 4px; bottom: 4px; left: 0; width: 0;
+  border-radius: var(--radius-pill); background: var(--accent);
+  view-transition-name: dock-pill; pointer-events: none;
+}
+.dock--ready .dock__pill { transition: left .5s var(--ease), width .5s var(--ease); }
+.dock__item { position: relative; z-index: 1; }
+.dock__item[aria-current="page"], .dock__item[aria-current="page"]:hover { background: transparent; color: var(--accent-ink); }
+.dock__item[aria-current="page"]:hover { box-shadow: none; }
+::view-transition-group(dock-pill) { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
 
-/* ─── LANGUAGES: six pills in a row, the chosen one filled with the accent ─── */
-.lang-toggle { display: none; }
-.lang-menu {
-  display: flex; position: static; gap: 4px; min-width: 0; padding: 0;
-  background: none; border: 0; border-radius: 0; list-style: none;
-}
-.lang-menu li {
-  display: inline-flex; align-items: center; justify-content: center;
-  height: 36px; min-width: 40px; padding: 0 10px;
-  border: 1.5px solid var(--line); border-radius: var(--radius-pill);
-  font: 600 13px/1 Inter, system-ui, sans-serif; color: var(--text); background: transparent;
-}
-.lang-menu li[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.lang-menu li:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
-.lang-menu li[aria-selected="true"]:hover { background: var(--accent); border-color: var(--text); color: var(--accent-ink); }
+/* ─── HOME: hero only, no scrolling ─── */
+body.hero-page { height: 100vh; height: 100dvh; overflow: hidden; }
+.hero-page .shell { height: 100%; }
+.hero { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: 96px; }
+.hero__tag { font: 400 13px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--mid); letter-spacing: 0.04em; }
+.hero__name { margin-top: 14px; font: 800 clamp(3.2rem, 12vw, 8.5rem)/0.98 Inter, system-ui, sans-serif; letter-spacing: -0.05em; }
+.hero__name em { font-style: normal; background: var(--accent); color: var(--accent-ink); padding: 0 0.14em; border-radius: 0.2em; }
+.hero__desc { margin-top: 20px; font-size: 18px; line-height: 1.45; color: var(--mid); }
+.hero__actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.hero__actions svg { flex: 0 0 auto; }
+.hero-foot { flex: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 0 0 104px; color: var(--mid); font: 400 12px/1.4 "JetBrains Mono", ui-monospace, monospace; }
 
-/* ─── DOCK: a floating pill at the bottom. Labels on desktop, icons on phones. ─── */
-.dock {
-  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 40;
-  display: flex; align-items: center; gap: 4px; height: 52px; padding: 4px;
-  border: 1.5px solid var(--line); border-radius: var(--radius-pill); background: var(--bg);
-}
-.dock__item {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 44px; padding: 0 18px; border-radius: var(--radius-pill);
-  font: 600 14px/1 Inter, system-ui, sans-serif; color: var(--text); white-space: nowrap;
-  transition: background-color .2s, color .2s;
-}
-.dock__item:hover { background: var(--text); color: var(--bg); }
-.dock__item[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
-.dock__item[aria-current="page"]:hover { box-shadow: inset 0 0 0 1.5px var(--text); }
-.dock__item svg { flex: 0 0 auto; }
-/* Keep the dock clear of the footer */
-.shell:has(.dock) .foot { padding-bottom: 104px; }
+/* ─── ABOUT and CONTACTS pages ─── */
+.page { flex: 1; max-width: 760px; padding: 24px 0 120px; }
+.page__title { margin-top: 16px; font: 800 clamp(3rem, 10vw, 6.5rem)/0.95 Inter, system-ui, sans-serif; letter-spacing: -0.05em; }
+.page__text { margin-top: 28px; }
+.page__text p { font-size: 18px; line-height: 1.55; max-width: 60ch; margin-bottom: 16px; }
+.page__text strong { font-weight: 700; }
+.page__sub { margin-top: 40px; font: 600 20px/1.2 Inter, system-ui, sans-serif; letter-spacing: -0.02em; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chips li { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: var(--radius-pill); font: 600 14px/1 Inter, system-ui, sans-serif; }
+.linklist { list-style: none; margin-top: 24px; border-top: 1.5px solid var(--line); }
+.linklist a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--hair); font: 600 18px/1.2 Inter, system-ui, sans-serif; transition: color .2s; }
+.linklist a:hover { color: var(--mid); }
+.linklist small { font: 400 13px/1.2 "JetBrains Mono", ui-monospace, monospace; color: var(--mid); }
+.linklist li { min-width: 0; }
 @media (max-width: 699px) {
-  .dock { bottom: 16px; }
-  .dock__item { width: 52px; padding: 0; }
-  .dock__item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .shell:has(.dock) .foot { padding-bottom: 96px; }
+  .hero-foot { justify-content: center; text-align: center; padding-bottom: 96px; }
 }
