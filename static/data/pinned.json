@@ -1,6 +1,6 @@
 {
   "owner": "acrazypie",
-  "generated_at": "2026-11-30T17:49:04.603Z",
+  "generated_at": "2026-12-07T17:54:20.533Z",
   "source": "github-profile-scrape",
   "repos": [
     {
@@ -43,52 +43,56 @@
       "stars": 0
     },
     {
-      "name": "slate",
-      "full_name": "acrazypie/slate",
-      "description": "Pianificatore a blocchi orari per studenti, universitari e giovani lavoratori.",
-      "language": "TypeScript",
-      "homepage": "https://slate.egenesio.com",
-      "url": "https://github.com/acrazypie/slate",
+      "name": "sudoku.js",
+      "full_name": "acrazypie/sudoku.js",
+      "description": "A Sudoku puzzle generator and solver JavaScript library.",
+      "language": "JavaScript",
+      "homepage": "https://npmjs.com/package/@acrazypie/sudoku.js",
+      "url": "https://github.com/acrazypie/sudoku.js",
+      "topics": [
+        "javascript",
+        "library",
+        "sudoku",
+        "sudoku-generator",
+        "sudoku-solver"
+      ],
+      "stars": 0
+    },
+    {
+      "name": "slate-server",
+      "full_name": "acrazypie/slate-server",
+      "description": "Self-hosted, multi-user server for Slate (planning)",
+      "language": "",
+      "homepage": "",
+      "url": "https://github.com/acrazypie/slate-server",
       "topics": [],
       "stars": 0
     },
     {
-      "name": "sudoku-game",
-      "full_name": "acrazypie/sudoku-game",
-      "description": "sudoku game, yay!",
-      "language": "JavaScript",
-      "homepage": "https://sudoku.egenesio.com/",
-      "url": "https://github.com/acrazypie/sudoku-game",
+      "name": "stegano",
+      "full_name": "acrazypie/stegano",
+      "description": "A Python tool for hiding files in images using LSB steganography.",
+      "language": "Python",
+      "homepage": "",
+      "url": "https://github.com/acrazypie/stegano",
       "topics": [
-        "sudoku-game"
+        "cli",
+        "encryption-decryption",
+        "python",
+        "stenography"
       ],
-      "stars": 0
+      "stars": 1
     },
     {
-      "name": "color-game",
-      "full_name": "acrazypie/color-game",
-      "description": "A fun and simple javascript game",
-      "language": "JavaScript",
-      "homepage": "https://colorgame.egenesio.com/",
-      "url": "https://github.com/acrazypie/color-game",
+      "name": "morse-coder",
+      "full_name": "acrazypie/morse-coder",
+      "description": "A simple Morse code encoder and decoder",
+      "language": "Python",
+      "homepage": "https://pypi.org/project/morse-coder/",
+      "url": "https://github.com/acrazypie/morse-coder",
       "topics": [
-        "game",
-        "html-css-javascript",
-        "web"
-      ],
-      "stars": 0
-    },
-    {
-      "name": "colorPaletteGenerator",
-      "full_name": "acrazypie/colorPaletteGenerator",
-      "description": "A color palette generator made with Javascrpt.",
-      "language": "JavaScript",
-      "homepage": "https://palette.egenesio.com/",
-      "url": "https://github.com/acrazypie/colorPaletteGenerator",
-      "topics": [
-        "css3",
-        "html5",
-        "javascript"
+        "pypi-package",
+        "python3"
       ],
       "stars": 0
     }
