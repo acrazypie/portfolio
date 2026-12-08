@@ -125,7 +125,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .meta { font: 400 13px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--mid); }
 .app-title { margin-top: 12px; font: 800 clamp(3.4rem, 14vw, 7.5rem)/0.95 Inter, system-ui, sans-serif; letter-spacing: -0.05em; }
 .lede { margin-top: 18px; font-size: 18px; line-height: 1.45; max-width: 46ch; color: var(--text); }
-.preview { margin-top: 28px; color: var(--text); border: 1.5px solid var(--line); border-radius: var(--radius-frame); aspect-ratio: 7 / 4; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.preview { margin-top: 28px; color: var(--text); aspect-ratio: 7 / 4; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .preview svg { width: 60%; max-width: 360px; height: auto; display: block; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .actions .textlink { height: 52px; }
@@ -159,7 +159,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 64px; align-items: start; padding: 24px 0 0;
   }
-  .app > .back { grid-column: 1 / -1; justify-self: start; }
+  .app > .back { grid-column: 1 / -1; justify-self: start; margin-bottom: 18px; }
   .app-head { display: contents; }
   .app-head__text { grid-column: 1; grid-row: 2; }
   .app-title { font-size: clamp(5rem, 9vw, 8.75rem); }
