@@ -658,5 +658,107 @@ window.APPS = [
       "es": "Recomendaciones musicales a partir de tus archivos, desde la terminal.",
       "ja": "自分の音楽ファイルから、ターミナルでおすすめを。"
     }
+  },
+  {
+    "slug": "tegola",
+    "name": "Tegola",
+    "path": "/apps/tegola",
+    "source": "acrazypie/tegola",
+    "web": "https://egenesio.itch.io/tegola",
+    "apk": false,
+    "tagline": {
+      "en": "A quiet night of fixing roofs and bonking robots.",
+      "it": "Una notte tranquilla a riparare tetti e colpire robot.",
+      "de": "Eine ruhige Nacht mit reparierten Dächern und verhauenen Robotern.",
+      "fr": "Une nuit calme à réparer des toits et à cogner des robots.",
+      "es": "Una noche tranquila arreglando tejados y dando golpes a robots.",
+      "ja": "屋根を直して、ロボットを叩く、静かな夜。"
+    },
+    "features": {
+      "en": [
+        {
+          "t": "Bonk",
+          "d": "Click a robot to swing the hammer. Scuttlers pop in one hit, Pryers take two, Bruisers four."
+        },
+        {
+          "t": "Sweep",
+          "d": "Robots and crates burst into scraps. Run the cursor over them to pick them up."
+        },
+        {
+          "t": "Fix",
+          "d": "Hold on a broken roof for a second and three scraps patch it. No health, no timer, no game over."
+        }
+      ],
+      "it": [
+        {
+          "t": "Colpisci",
+          "d": "Clicca su un robot per colpire con il martello. Gli Scuttler cadono con un colpo, i Pryer con due, i Bruiser con quattro."
+        },
+        {
+          "t": "Spazza",
+          "d": "Robot e casse esplodono in frammenti. Passaci sopra con il cursore per raccoglierli."
+        },
+        {
+          "t": "Ripara",
+          "d": "Tieni premuto su un tetto rotto per un secondo e tre frammenti lo riparano. Niente vita, niente timer, niente game over."
+        }
+      ],
+      "de": [
+        {
+          "t": "Hauen",
+          "d": "Klick auf einen Roboter, um mit dem Hammer zuzuschlagen. Scuttler fallen mit einem Treffer, Pryer mit zwei, Bruiser mit vier."
+        },
+        {
+          "t": "Fegen",
+          "d": "Roboter und Kisten zerfallen in Scherben. Fahr mit dem Cursor darüber, um sie aufzusammeln."
+        },
+        {
+          "t": "Reparieren",
+          "d": "Halte ein kaputtes Dach eine Sekunde lang gedrückt, und drei Scherben flicken es. Keine Lebensenergie, kein Timer, kein Game Over."
+        }
+      ],
+      "fr": [
+        {
+          "t": "Frapper",
+          "d": "Clique sur un robot pour donner un coup de marteau. Les Scuttlers tombent en un coup, les Pryers en deux, les Bruisers en quatre."
+        },
+        {
+          "t": "Balayer",
+          "d": "Robots et caisses se brisent en morceaux. Passe le curseur dessus pour les ramasser."
+        },
+        {
+          "t": "Réparer",
+          "d": "Maintiens un toit cassé une seconde et trois morceaux le réparent. Pas de vie, pas de minuteur, pas de game over."
+        }
+      ],
+      "es": [
+        {
+          "t": "Golpear",
+          "d": "Haz clic en un robot para usar el martillo. Los Scuttler caen de un golpe, los Pryer de dos y los Bruiser de cuatro."
+        },
+        {
+          "t": "Barrer",
+          "d": "Los robots y las cajas estallan en restos. Pasa el cursor por encima para recogerlos."
+        },
+        {
+          "t": "Reparar",
+          "d": "Mantén pulsado un tejado roto un segundo y tres restos lo arreglan. Sin vida, sin tiempo, sin game over."
+        }
+      ],
+      "ja": [
+        {
+          "t": "叩く",
+          "d": "ロボットをクリックしてハンマーを振ります。スカトラーは一撃、プライヤーは二回、ブルーザーは四回です。"
+        },
+        {
+          "t": "掃く",
+          "d": "ロボットや箱は破片になって飛び散ります。カーソルを重ねて拾いましょう。"
+        },
+        {
+          "t": "直す",
+          "d": "壊れた屋根を一秒ほど押し続けると、破片3つで修理されます。体力も制限時間もゲームオーバーもありません。"
+        }
+      ]
+    }
   }
 ];
