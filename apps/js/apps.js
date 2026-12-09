@@ -6,7 +6,7 @@ window.APPS = [
     "slug": "sudoku",
     "name": "Sudoku",
     "path": "/apps/sudoku",
-    "repo": "acrazypie/sudoku-mobile",
+    "repo": "egenesi0/sudoku-mobile",
     "web": "https://sudoku.egenesio.com",
     "tagline": {
       "en": "Sudoku with a clean board and smooth moves.",
@@ -107,7 +107,7 @@ window.APPS = [
     "slug": "tegola",
     "name": "Tegola",
     "path": "/apps/tegola",
-    "source": "acrazypie/tegola",
+    "source": "egenesi0/tegola",
     "web": "https://egenesio.itch.io/tegola",
     "apk": false,
     "tagline": {
@@ -209,8 +209,8 @@ window.APPS = [
     "slug": "hints",
     "name": "hints",
     "path": "/apps/hints",
-    "source": "acrazypie/hints",
-    "web": "https://github.com/acrazypie/hints/blob/main/docs/setup.md",
+    "source": "egenesi0/hints",
+    "web": "https://github.com/egenesi0/hints/blob/main/docs/setup.md",
     "apk": false,
     "features": {
       "en": [
@@ -335,7 +335,7 @@ window.APPS = [
     "slug": "wayl",
     "name": "WAYL",
     "path": "/apps/wayl",
-    "source": "acrazypie/wayl",
+    "source": "egenesi0/wayl",
     "web": "https://getwayl.com",
     "apk": false,
     "features": {
@@ -461,7 +461,7 @@ window.APPS = [
     "slug": "slate",
     "name": "Slate",
     "path": "/apps/slate",
-    "repo": "acrazypie/slate-mobile",
+    "repo": "egenesi0/slate-mobile",
     "web": "https://slate.egenesio.com",
     "tagline": {
       "en": "A weekly time-block planner for students and young workers.",
@@ -562,8 +562,8 @@ window.APPS = [
     "slug": "palette",
     "name": "Palette",
     "path": "/apps/palette",
-    "repo": "acrazypie/palette-mobile",
-    "source": "acrazypie/colorPaletteGenerator",
+    "repo": "egenesi0/palette-mobile",
+    "source": "egenesi0/colorPaletteGenerator",
     "web": "https://palette.egenesio.com",
     "tagline": {
       "en": "Harmonious palette generator with instant hex export.",
@@ -664,7 +664,7 @@ window.APPS = [
     "slug": "color",
     "name": "Color",
     "path": "/apps/color",
-    "repo": "acrazypie/color-game-mobile",
+    "repo": "egenesi0/color-game-mobile",
     "web": "https://colorgame.egenesio.com",
     "tagline": {
       "en": "A quick color game that trains your eye one shade at a time.",

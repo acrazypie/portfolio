@@ -13,7 +13,7 @@
  *   node scripts/generate-pins.mjs
  *
  * Optional env vars:
- *   GH_OWNER   GitHub username to scrape (default: acrazypie)
+ *   GH_OWNER   GitHub username to scrape (default: egenesi0)
  *   GH_TOKEN   GitHub token to avoid rate limits (recommended for CI)
  *   OUT_FILE   Output path (default: static/data/pinned.json)
  */
@@ -21,7 +21,7 @@ import { writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const OWNER = process.env.GH_OWNER || "acrazypie";
+const OWNER = process.env.GH_OWNER || "egenesi0";
 const OUT_FILE = resolve(
   dirname(fileURLToPath(import.meta.url)),
   "..",
