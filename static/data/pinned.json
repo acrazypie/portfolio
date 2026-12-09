@@ -1,15 +1,15 @@
 {
-  "owner": "acrazypie",
+  "owner": "egenesi0",
   "generated_at": "2026-12-07T17:54:20.533Z",
   "source": "github-profile-scrape",
   "repos": [
     {
       "name": "hints",
-      "full_name": "acrazypie/hints",
+      "full_name": "egenesi0/hints",
       "description": "Music recommendations from the files you own: scan your library, get Last.fm suggestions, build playlists and export M3U. Terminal app first.",
       "language": "Python",
       "homepage": "https://egenesio.com",
-      "url": "https://github.com/acrazypie/hints",
+      "url": "https://github.com/egenesi0/hints",
       "topics": [
         "cli",
         "flask",
@@ -29,11 +29,11 @@
     },
     {
       "name": "wayl",
-      "full_name": "acrazypie/wayl",
+      "full_name": "egenesi0/wayl",
       "description": "A small social music log.",
       "language": "Python",
       "homepage": "http://getwayl.com/",
-      "url": "https://github.com/acrazypie/wayl",
+      "url": "https://github.com/egenesi0/wayl",
       "topics": [
         "music",
         "navidrome",
@@ -44,11 +44,11 @@
     },
     {
       "name": "sudoku.js",
-      "full_name": "acrazypie/sudoku.js",
+      "full_name": "egenesi0/sudoku.js",
       "description": "A Sudoku puzzle generator and solver JavaScript library.",
       "language": "JavaScript",
       "homepage": "https://npmjs.com/package/@acrazypie/sudoku.js",
-      "url": "https://github.com/acrazypie/sudoku.js",
+      "url": "https://github.com/egenesi0/sudoku.js",
       "topics": [
         "javascript",
         "library",
@@ -60,21 +60,21 @@
     },
     {
       "name": "slate-server",
-      "full_name": "acrazypie/slate-server",
+      "full_name": "egenesi0/slate-server",
       "description": "Self-hosted, multi-user server for Slate (planning)",
       "language": "",
       "homepage": "",
-      "url": "https://github.com/acrazypie/slate-server",
+      "url": "https://github.com/egenesi0/slate-server",
       "topics": [],
       "stars": 0
     },
     {
       "name": "stegano",
-      "full_name": "acrazypie/stegano",
+      "full_name": "egenesi0/stegano",
       "description": "A Python tool for hiding files in images using LSB steganography.",
       "language": "Python",
       "homepage": "",
-      "url": "https://github.com/acrazypie/stegano",
+      "url": "https://github.com/egenesi0/stegano",
       "topics": [
         "cli",
         "encryption-decryption",
@@ -85,11 +85,11 @@
     },
     {
       "name": "morse-coder",
-      "full_name": "acrazypie/morse-coder",
+      "full_name": "egenesi0/morse-coder",
       "description": "A simple Morse code encoder and decoder",
       "language": "Python",
       "homepage": "https://pypi.org/project/morse-coder/",
-      "url": "https://github.com/acrazypie/morse-coder",
+      "url": "https://github.com/egenesi0/morse-coder",
       "topics": [
         "pypi-package",
         "python3"
