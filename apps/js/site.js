@@ -56,7 +56,11 @@
       androidNote: 'Android: you may need to allow installs from this source the first time.',
       checking: 'Checking latest release',
       releasePage: 'release page',
-      githubLatest: 'Latest release on GitHub'
+      githubLatest: 'Latest release on GitHub',
+      stage_seedling: 'seedling',
+      stage_budding: 'budding',
+      stage_evergreen: 'evergreen',
+      cvLink: 'CV and downloads →'
     },
     it: {
       navHome: "Home",
@@ -112,231 +116,11 @@
       androidNote: 'Android: potrebbe essere necessario consentire l’installazione da questa fonte la prima volta.',
       checking: 'Controllo l’ultima versione',
       releasePage: 'pagina della release',
-      githubLatest: 'Ultima release su GitHub'
-    },
-    de: {
-      navHome: "Start",
-      navApps: "Apps",
-      navAbout: "Über mich",
-      navContacts: "Kontakt",
-      heroGithub: "GitHub Profile",
-      aboutTitle: "Über mich",
-      stackTitle: "Technologien",
-      contactEmail: "E-Mail",
-      heroTag: "entwicklerin · italien · 2026",
-      heroDesc: "Erbauerin kleiner Dinge.<br>Immer neugierig, immer koffeiniert.",
-      aboutP1: "Entwicklerin mit einer Neigung, in tiefe Kaninchenlöcher zu graben. Ich baue Dinge zum <strong>Lernen</strong> — und ich lerne, indem ich zuerst Dinge kaputtmache.",
-      aboutP2: "Leidenschaftlich interessiert an Python, Webentwicklung und allem, das einem Computer etwas <strong>Interessantes</strong> zu tun bringt. Von Steganographie-Tools bis zu REST-APIs ist jedes Projekt eine Entschuldigung, eine neue Technologie zu erkunden.",
-      contactsHeading: "Kontaktier<br><em>mich.</em>",
-      contactsSub: "Direkte Kontakte und Social-Profile.",
-      contactGithub: "GitHub",
-      contactLinkedin: "LinkedIn",
-      contactInstagram: "Instagram",
-      contactKofi: "Ko-fi",
-      footerCredit: "Elisa Genesio · egenesio.com",
-      footerCopyright: "© 2026 · alle Rechte vorbehalten",
-      appsTitle: 'Apps und Projekte',
-      bio: 'Ein kleines App-Studio: ein Planer, ein Rätsel, ein Farbspiel und eine Palette, für den Browser und Android.',
-      extEgenesio: 'egenesio.com',
-      extKofi: 'Ko-fi',
-      donate: 'Auf Ko-fi unterstützen ↗',
-      donateShort: 'Unterstützen ↗',
-      themeToLight: 'Hell',
-      themeToDark: 'Dunkel',
-      langLabel: 'Sprache',
-      themeLabel: 'Design wechseln',
-      linkWeb: 'Web-App',
-      linkSource: 'Code',
-      linkApk: 'APK herunterladen',
-      linkSite: 'Website',
-      linkSetup: 'Einrichtung',
-      linkCase: 'Fallstudie',
-      metaSlate: 'Zeitblock-Planer · Web und Android',
-      metaSudoku: 'Logikrätsel · Web und Android',
-      metaColor: 'Farbspiel · Web und Android',
-      metaPalette: 'Palettengenerator · Web',
-      metaWayl: 'Soziales Musik-Logbuch · Selbst gehostet',
-      metaTegola: 'Gemütliches Pixel-Art-Spiel · Windows, Linux, macOS',
-      linkItch: 'Auf itch.io spielen',
-      metaHints: 'Kommandozeilen-Tool · Open Source',
-      back: '← Alle Apps',
-      privacyLink: 'Datenschutz',
-      termsLink: 'Nutzungsbedingungen',
-      privacyTitle: 'Datenschutzerklärung',
-      termsTitle: 'Nutzungsbedingungen',
-      features: 'Was sie macht',
-      androidNote: 'Android: Beim ersten Mal musst du die Installation aus dieser Quelle eventuell erlauben.',
-      checking: 'Letzte Version wird geprüft',
-      releasePage: 'Release-Seite',
-      githubLatest: 'Neueste Version auf GitHub'
-    },
-    fr: {
-      navHome: "Accueil",
-      navApps: "Apps",
-      navAbout: "À propos",
-      navContacts: "Contacts",
-      heroGithub: "GitHub Profile",
-      aboutTitle: "À propos",
-      stackTitle: "Technologies",
-      contactEmail: "Email",
-      heroTag: "développeuse · italie · 2026",
-      heroDesc: "Créatrice de petites choses.<br>Toujours curieuse, toujours caféinée.",
-      aboutP1: "Développeuse avec une tendance à explorer les terriers des lapins. Je construis des choses pour <strong>apprendre</strong> — et j'apprends en cassant d'abord les choses.",
-      aboutP2: "Passionnée par Python, le développement web et tout ce qui fait faire quelque chose d'<strong>intéressant</strong> à un ordinateur. Des outils de stéganographie aux API REST, chaque projet est une excuse pour explorer une nouvelle technologie.",
-      contactsHeading: "Contactez<br><em>moi.</em>",
-      contactsSub: "Contacts directs et réseaux sociaux.",
-      contactGithub: "GitHub",
-      contactLinkedin: "LinkedIn",
-      contactInstagram: "Instagram",
-      contactKofi: "Ko-fi",
-      footerCredit: "Elisa Genesio · egenesio.com",
-      footerCopyright: "© 2026 · tous droits réservés",
-      appsTitle: 'Apps et projets',
-      bio: 'Un petit studio d’applications : un planificateur, un casse-tête, un jeu de couleurs et une palette, pour le navigateur et Android.',
-      extEgenesio: 'egenesio.com',
-      extKofi: 'Ko-fi',
-      donate: 'Soutenir sur Ko-fi ↗',
-      donateShort: 'Soutenir ↗',
-      themeToLight: 'Clair',
-      themeToDark: 'Sombre',
-      langLabel: 'Langue',
-      themeLabel: 'Changer de thème',
-      linkWeb: 'Appli web',
-      linkSource: 'Code',
-      linkApk: 'Télécharger l’APK',
-      linkSite: 'Site',
-      linkSetup: 'Installation',
-      linkCase: 'Étude de cas',
-      metaSlate: 'Planificateur par blocs horaires · Web et Android',
-      metaSudoku: 'Grille logique · Web et Android',
-      metaColor: 'Jeu de couleurs · Web et Android',
-      metaPalette: 'Générateur de palettes · Web',
-      metaWayl: 'Journal musical social · Auto-hébergé',
-      metaTegola: 'Jeu pixel art cosy · Windows, Linux, macOS',
-      linkItch: 'Jouer sur itch.io',
-      metaHints: 'Outil en ligne de commande · Open source',
-      back: '← Toutes les apps',
-      privacyLink: 'Confidentialité',
-      termsLink: 'Conditions',
-      privacyTitle: 'Politique de confidentialité',
-      termsTitle: 'Conditions d’utilisation',
-      features: 'Ce qu’elle fait',
-      androidNote: 'Android : vous devrez peut-être autoriser l’installation depuis cette source la première fois.',
-      checking: 'Vérification de la dernière version',
-      releasePage: 'page de la version',
-      githubLatest: 'Dernière version sur GitHub'
-    },
-    es: {
-      navHome: "Inicio",
-      navApps: "Apps",
-      navAbout: "Sobre mí",
-      navContacts: "Contacto",
-      heroGithub: "GitHub Profile",
-      aboutTitle: "Sobre mí",
-      stackTitle: "Tecnologías",
-      contactEmail: "Email",
-      heroTag: "desarrolladora · italia · 2026",
-      heroDesc: "Constructora de cosas pequeñas.<br>Siempre curiosa, siempre cafeinada.",
-      aboutP1: "Desarrolladora con tendencia a profundizar en madrigueras. Construyo cosas para <strong>aprender</strong> — y aprendo rompiendo cosas primero.",
-      aboutP2: "Apasionada por Python, desarrollo web y cualquier cosa que haga que una computadora haga algo <strong>interesante</strong>. Desde herramientas de esteganografía hasta API REST, cada proyecto es una excusa para explorar una nueva tecnología.",
-      contactsHeading: "Contacta<br><em>conmigo.</em>",
-      contactsSub: "Contactos directos y perfiles sociales.",
-      contactGithub: "GitHub",
-      contactLinkedin: "LinkedIn",
-      contactInstagram: "Instagram",
-      contactKofi: "Ko-fi",
-      footerCredit: "Elisa Genesio · egenesio.com",
-      footerCopyright: "© 2026 · todos los derechos reservados",
-      appsTitle: 'Apps y proyectos',
-      bio: 'Un pequeño estudio de apps: un planificador, un rompecabezas, un juego de colores y una paleta, para el navegador y Android.',
-      extEgenesio: 'egenesio.com',
-      extKofi: 'Ko-fi',
-      donate: 'Apoyar en Ko-fi ↗',
-      donateShort: 'Apoyar ↗',
-      themeToLight: 'Claro',
-      themeToDark: 'Oscuro',
-      langLabel: 'Idioma',
-      themeLabel: 'Cambiar tema',
-      linkWeb: 'App web',
-      linkSource: 'Código',
-      linkApk: 'Descargar APK',
-      linkSite: 'Sitio',
-      linkSetup: 'Configuración',
-      linkCase: 'Caso de estudio',
-      metaSlate: 'Planificador por bloques horarios · Web y Android',
-      metaSudoku: 'Cuadrícula lógica · Web y Android',
-      metaColor: 'Juego de colores · Web y Android',
-      metaPalette: 'Generador de paletas · Web',
-      metaWayl: 'Registro musical social · Autoalojado',
-      metaTegola: 'Juego pixel art acogedor · Windows, Linux, macOS',
-      linkItch: 'Jugar en itch.io',
-      metaHints: 'Herramienta de línea de comandos · Código abierto',
-      back: '← Todas las apps',
-      privacyLink: 'Privacidad',
-      termsLink: 'Términos',
-      privacyTitle: 'Política de privacidad',
-      termsTitle: 'Términos de servicio',
-      features: 'Qué hace',
-      androidNote: 'Android: puede que tengas que permitir la instalación desde esta fuente la primera vez.',
-      checking: 'Comprobando la última versión',
-      releasePage: 'página de la versión',
-      githubLatest: 'Última versión en GitHub'
-    },
-    ja: {
-      navHome: "ホーム",
-      navApps: "アプリ",
-      navAbout: "紹介",
-      navContacts: "連絡先",
-      heroGithub: "GitHub Profile",
-      aboutTitle: "紹介",
-      stackTitle: "技術",
-      contactEmail: "メール",
-      heroTag: "デベロッパー · イタリア · 2026",
-      heroDesc: "小さなものを作る人。<br>常に的好奇心旺盛で、常にカフェイン摂取。",
-      aboutP1: "ウサギの穴を深く掘り下げる傾向のあるデベロッパー。<strong>学ぶ</strong>ために物を構築します — と、まず物を壊すことで学びます。",
-      aboutP2: "Python、Web開発、そしてコンピュータに<strong>興味深い</strong>ことをさせるあらゆることに情熱を持っています。ステガノグラフィツールからREST APIまで、各プロジェクトは新しいテクノロジーを探索する言い訳です。",
-      contactsHeading: "連絡先<br><em>コンタクト。</em>",
-      contactsSub: "ダイレクト連絡先とソーシャルプロフィール。",
-      contactGithub: "GitHub",
-      contactLinkedin: "LinkedIn",
-      contactInstagram: "Instagram",
-      contactKofi: "Ko-fi",
-      footerCredit: "Elisa Genesio · egenesio.com",
-      footerCopyright: "© 2026 · すべての著作権を保有",
-      appsTitle: 'アプリとプロジェクト',
-      bio: '小さなアプリのスタジオ：プランナー、パズル、色のゲーム、パレットを、ブラウザとAndroidで。',
-      extEgenesio: 'egenesio.com',
-      extKofi: 'Ko-fi',
-      donate: 'Ko-fiで支援 ↗',
-      donateShort: '支援 ↗',
-      themeToLight: 'ライト',
-      themeToDark: 'ダーク',
-      langLabel: '言語',
-      themeLabel: 'テーマを切り替え',
-      linkWeb: 'Webアプリ',
-      linkSource: 'コード',
-      linkApk: 'APKをダウンロード',
-      linkSite: 'サイト',
-      linkSetup: 'セットアップ',
-      linkCase: 'ケーススタディ',
-      metaSlate: 'タイムブロック・プランナー · WebとAndroid',
-      metaSudoku: 'ロジックグリッド · WebとAndroid',
-      metaColor: 'カラーゲーム · WebとAndroid',
-      metaPalette: 'パレット生成 · Web',
-      metaWayl: 'ソーシャル音楽ログ · セルフホスト',
-      metaTegola: 'まったりピクセルアートゲーム · Windows、Linux、macOS',
-      linkItch: 'itch.ioで遊ぶ',
-      metaHints: 'コマンドラインツール · オープンソース',
-      back: '← すべてのアプリ',
-      privacyLink: 'プライバシー',
-      termsLink: '利用規約',
-      privacyTitle: 'プライバシーポリシー',
-      termsTitle: '利用規約',
-      features: '主な機能',
-      androidNote: 'Android：初回はこの配布元からのインストールを許可する必要があります。',
-      checking: '最新リリースを確認中',
-      releasePage: 'リリースページ',
-      githubLatest: 'GitHubの最新リリース'
+      githubLatest: 'Ultima release su GitHub',
+      stage_seedling: 'seme',
+      stage_budding: 'in crescita',
+      stage_evergreen: 'maturo',
+      cvLink: 'CV e download →'
     }
   };
 
@@ -349,7 +133,19 @@
   function sessionSet(key, value) { try { sessionStorage.setItem(key, value); } catch (_) { /* ignore */ } }
   function sessionDel(key) { try { sessionStorage.removeItem(key); } catch (_) { /* ignore */ } }
   function $(id) { return document.getElementById(id); }
-  const LANGS = ['en', 'it', 'de', 'fr', 'es', 'ja'];
+  const LANGS = ['en', 'it'];
+  // /en/ and /it/ are the language-specific home pages; the path wins over stored or browser language.
+  function pathLang() { const m = location.pathname.match(/^\/(en|it)(\/|$)/); return m ? m[1] : null; }
+  function chooseLang(code) {
+    const onHome = document.body.dataset.page === 'home';
+    const here = pathLang();
+    if (onHome && here !== code && (here || location.pathname === '/')) {
+      safeSet('lang', code);
+      location.href = '/' + code + '/';
+      return;
+    }
+    setLang(code);
+  }
   function currentLang() { return LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : 'en'; }
   function allowedLangs() {
     const list = (document.body.dataset.langs || LANGS.join(',')).split(',').filter(l => LANGS.includes(l));
@@ -487,12 +283,16 @@
       tag.dataset.tagFor = app.slug;
       mid.append(title, tag);
 
+      const stage = document.createElement('span');
+      stage.className = 'stage stage-' + app.stage;
+      stage.dataset.stageFor = app.slug;
+
       const arrow = document.createElement('span');
       arrow.className = 'row-arrow';
       arrow.setAttribute('aria-hidden', 'true');
       arrow.textContent = '→';
 
-      a.append(num, mid, arrow);
+      a.append(num, mid, stage, arrow);
       a.addEventListener('click', () => nameLetters(title));
       // Start loading the app page as soon as the reader points at it.
       const warm = () => prefetchPage(app.path);
@@ -507,6 +307,11 @@
     document.querySelectorAll('[data-tag-for]').forEach(el => {
       const app = findApp(el.dataset.tagFor);
       if (app) el.textContent = app.tagline[lang];
+    });
+    const t = STRINGS[lang] || STRINGS.en;
+    document.querySelectorAll('[data-stage-for]').forEach(el => {
+      const app = findApp(el.dataset.stageFor);
+      if (app) el.textContent = t['stage_' + app.stage];
     });
   }
 
@@ -757,7 +562,7 @@
         li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.click(); } });
         li.textContent = code.toUpperCase();
         li.addEventListener('click', () => {
-          setLang(code);
+          chooseLang(code);
           menu.classList.remove('show');
           toggle.setAttribute('aria-expanded', 'false');
         });
@@ -787,7 +592,7 @@
   }
 
   // Other browsers: fetch the pages in the background so a click finds them ready.
-  const SITE_PAGES = ["/", "/apps", "/about", "/contacts", "/apps/wayl/case", "/apps/sudoku", "/apps/sudoku/privacy", "/apps/sudoku/terms", "/apps/color", "/apps/color/privacy", "/apps/color/terms", "/apps/palette", "/apps/palette/privacy", "/apps/palette/terms", "/apps/slate", "/apps/slate/privacy", "/apps/slate/terms", "/apps/hints", "/apps/hints/privacy", "/apps/hints/terms", "/apps/wayl", "/apps/wayl/privacy", "/apps/wayl/terms"];
+  const SITE_PAGES = ["/", "/apps/wayl/case", "/apps/sudoku", "/apps/sudoku/privacy", "/apps/sudoku/terms", "/apps/color", "/apps/color/privacy", "/apps/color/terms", "/apps/palette", "/apps/palette/privacy", "/apps/palette/terms", "/apps/slate", "/apps/slate/privacy", "/apps/slate/terms", "/apps/hints", "/apps/hints/privacy", "/apps/hints/terms", "/apps/wayl", "/apps/wayl/privacy", "/apps/wayl/terms"];
   function prefetchSite() {
     SITE_PAGES.forEach(path => {
       if (path !== location.pathname) prefetchPage(path);
@@ -802,7 +607,7 @@
     const allowed = allowedLangs();
     const storedLang = safeGet('lang');
     const browser = (navigator.language || '').split('-')[0];
-    const pick = [storedLang, document.body.dataset.defaultLang, browser].find(l => allowed.includes(l));
+    const pick = [pathLang(), storedLang, document.body.dataset.defaultLang, browser].find(l => allowed.includes(l));
     buildLangMenus(allowed);
     setLang(pick || allowed[0]);
     window.addEventListener('resize', placeDock);
