@@ -7,12 +7,16 @@
       navApps: "Apps",
       navAbout: "About",
       navContacts: "Contacts",
+      navHome: "Home",
+      navProjects: "Projects",
+      navNow: "Now",
+      statusTheme: "theme",
       heroGithub: "GitHub Profile",
       aboutTitle: "About",
       stackTitle: "Stack",
       contactEmail: "Email",
       heroTag: "developer · italy · 2026",
-      heroDesc: "Builder of small things.<br>Always curious, always caffeinated.",
+      heroDesc: "I build web apps, tools and small games.<br>Milan.",
       aboutP1: "Developer with a tendency to go deep into rabbit holes. I build things to <strong>learn</strong> — and I learn by breaking things first.",
       aboutP2: "Passionate about Python, web development, and anything that makes a computer do something <strong>interesting</strong>. From steganography tools to REST APIs, each project is an excuse to explore a new technology.",
       contactsHeading: "Contact<br><em>me.</em>",
@@ -67,12 +71,16 @@
       navApps: "App",
       navAbout: "Chi sono",
       navContacts: "Contatti",
+      navHome: "Home",
+      navProjects: "Progetti",
+      navNow: "Now",
+      statusTheme: "tema",
       heroGithub: "GitHub Profile",
       aboutTitle: "Chi sono",
       stackTitle: "Stack",
       contactEmail: "Email",
       heroTag: "sviluppatrice · italia · 2026",
-      heroDesc: "Costruttrice di piccole cose.<br>Sempre curiosa, sempre caffeinata.",
+      heroDesc: "Costruisco app web, strumenti e piccoli giochi.<br>Milano.",
       aboutP1: "Sviluppatrice con la tendenza a esplorare a fondo i dettagli. Costruisco cose per <strong>imparare</strong> e imparo rompendo le cose per prima.",
       aboutP2: "Appassionata di Python, sviluppo web e di qualsiasi cosa che faccia fare qualcosa di <strong>interessante</strong> a un computer. Dagli strumenti di steganografia alle API REST, ogni progetto è un'occasione per esplorare una nuova tecnologia.",
       contactsHeading: "Contattami<br><em>pure.</em>",
@@ -168,15 +176,11 @@
     document.querySelectorAll('[data-i18n-aria]').forEach(el => {
       el.setAttribute('aria-label', t[el.dataset.i18nAria]);
     });
-    document.querySelectorAll('.lang-current').forEach(el => { el.textContent = lang.toUpperCase(); });
-    document.querySelectorAll('.lang-menu [data-lang]').forEach(item => {
-      item.setAttribute('aria-selected', String(item.dataset.lang === lang));
-    });
     const themeBtn = $('theme');
     if (themeBtn) themeBtn.setAttribute('aria-label', t.themeLabel);
     paintTheme();
     paintHomeTaglines(lang);
-    placeDock();
+    paintLangButtons(lang);
     applyCopy(lang);
     renderApp(lang);
     renderLegal(lang);
@@ -204,11 +208,16 @@
     if (!btn) return;
     const t = STRINGS[currentLang()];
     btn.setAttribute('aria-label', t.themeLabel);
+    const val = btn.querySelector('.statusline__val');
+    if (val) val.textContent = currentPref();
   }
 
   // Circle reveal from the click point. Falls back to an instant switch.
+  // The theme the last press asked for. A quick second press builds on it, not on the old value.
+  let requestedPref = null;
   function switchTheme(event) {
-    const next = NEXT_THEME[currentPref()];
+    const next = NEXT_THEME[requestedPref || currentPref()];
+    requestedPref = next;
     if (!document.startViewTransition || reducedMotion.matches) {
       applyTheme(next);
       return;
@@ -222,7 +231,7 @@
         { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
         { duration: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
       );
-    });
+    }).catch(() => { /* a quicker second press replaced this transition */ });
   }
 
   // ---------- Letters: each letter of a name can travel between the list and a page title ----------
@@ -295,7 +304,7 @@
       a.append(num, mid, stage, arrow);
       a.addEventListener('click', () => nameLetters(title));
       // Start loading the app page as soon as the reader points at it.
-      const warm = () => prefetchPage(app.path);
+      const warm = () => { if (app.path.startsWith('/')) prefetchPage(app.path); };
       a.addEventListener('pointerenter', warm);
       a.addEventListener('touchstart', warm, { passive: true });
       li.appendChild(a);
@@ -512,82 +521,55 @@
   }
 
   // ---------- Dock: the green pill sits behind the current page; it glides between pages ----------
-  function placeDock() {
-    const dock = document.querySelector('.dock');
-    if (!dock) return;
-    const pill = dock.querySelector('.dock__pill');
-    const current = dock.querySelector('.dock__item[aria-current="page"]');
-    if (!pill || !current) return;
-    const left = current.offsetLeft + 'px', width = current.offsetWidth + 'px';
-    // Coming from another page: the pill was at the clicked link's place, so glide from there.
-    let from = null;
-    const raw = sessionStorage.getItem('dockFrom');
-    sessionStorage.removeItem('dockFrom');
-    try {
-      const f = raw && JSON.parse(raw);
-      if (f && f.to === location.pathname && f.left) from = f;
-    } catch (e) { /* ignore a stale or broken value */ }
-    pill.style.left = left;
-    pill.style.width = width;
-    dock.classList.add('dock--ready');
-    if (from) {
-      pill.animate(
-        [{ left: from.left, width: from.width }, { left: left, width: width }],
-        { duration: 500, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-      );
-    }
-  }
 
-  function rememberDock(e) {
-    const pill = document.querySelector('.dock__pill');
-    if (!pill) return;
-    sessionStorage.setItem('dockFrom', JSON.stringify({
-      to: e.currentTarget.getAttribute('href'), left: pill.style.left, width: pill.style.width
-    }));
+  // ---------- Name: types out once per session, like a poem being written ----------
+  // Reduced motion and a repeat visit in the same session show the name at once.
+  function typeName() {
+    const h = $('hero-name');
+    if (!h || reducedMotion.matches || sessionGet('name-typed')) return;
+    sessionSet('name-typed', '1');
+    const nodes = [];
+    const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    const full = nodes.map(n => n.textContent);
+    const total = full.reduce((a, t) => a + t.length, 0);
+    nodes.forEach(n => { n.textContent = ''; });
+    h.classList.add('is-typing');
+    let shown = 0;
+    const timer = setInterval(() => {
+      shown++;
+      let left = shown;
+      nodes.forEach((n, k) => {
+        const take = Math.min(left, full[k].length);
+        n.textContent = full[k].slice(0, take);
+        left -= take;
+      });
+      if (shown >= total) {
+        clearInterval(timer);
+        h.classList.remove('is-typing');
+      }
+    }, 70);
   }
 
   // ---------- Start ----------
-  // The language dropdown: one toggle with a globe, one menu of codes (no flags).
-  function buildLangMenus(allowed) {
-    document.querySelectorAll('.lang-wrap').forEach(wrap => {
-      const toggle = wrap.querySelector('.lang-toggle');
-      const menu = wrap.querySelector('.lang-menu');
-      if (!toggle || !menu) return;
-      menu.innerHTML = '';
+  // The language switch lives in the status line: one button per allowed language.
+  function buildLangButtons(allowed) {
+    document.querySelectorAll('.statusline__lang').forEach(group => {
+      group.innerHTML = '';
       allowed.forEach(code => {
-        const li = document.createElement('li');
-        li.dataset.lang = code;
-        li.setAttribute('role', 'option');
-        li.tabIndex = 0;
-        li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.click(); } });
-        li.textContent = code.toUpperCase();
-        li.addEventListener('click', () => {
-          chooseLang(code);
-          menu.classList.remove('show');
-          toggle.setAttribute('aria-expanded', 'false');
-        });
-        menu.appendChild(li);
-      });
-      toggle.addEventListener('click', e => {
-        e.stopPropagation();
-        const open = menu.classList.toggle('show');
-        toggle.setAttribute('aria-expanded', String(open));
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'statusline__btn';
+        b.dataset.lang = code;
+        b.textContent = code;
+        b.addEventListener('click', () => chooseLang(code));
+        group.appendChild(b);
       });
     });
-    document.addEventListener('click', () => {
-      document.querySelectorAll('.lang-menu.show').forEach(m => m.classList.remove('show'));
-    });
-    // Escape closes an open language menu and returns focus to its toggle.
-    document.addEventListener('keydown', e => {
-      if (e.key !== 'Escape') return;
-      document.querySelectorAll('.lang-wrap').forEach(wrap => {
-        const toggle = wrap.querySelector('.lang-toggle');
-        const menu = wrap.querySelector('.lang-menu');
-        if (!toggle || !menu || !menu.classList.contains('show')) return;
-        menu.classList.remove('show');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.focus();
-      });
+  }
+  function paintLangButtons(lang) {
+    document.querySelectorAll('.statusline__lang [data-lang]').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     });
   }
 
@@ -608,13 +590,10 @@
     const storedLang = safeGet('lang');
     const browser = (navigator.language || '').split('-')[0];
     const pick = [pathLang(), storedLang, document.body.dataset.defaultLang, browser].find(l => allowed.includes(l));
-    buildLangMenus(allowed);
+    buildLangButtons(allowed);
     setLang(pick || allowed[0]);
-    window.addEventListener('resize', placeDock);
-    document.querySelectorAll('.dock__item').forEach(a => a.addEventListener('click', rememberDock));
-    document.addEventListener('prerenderingchange', placeDock);  // a prerendered page is shown later
     prefetchSite();
-    if (document.fonts) document.fonts.ready.then(placeDock);
+    if (document.body.dataset.page === 'home') typeName();
 
     $('theme').addEventListener('click', switchTheme);
 

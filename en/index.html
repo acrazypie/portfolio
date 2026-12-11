@@ -15,8 +15,8 @@
 <link rel="manifest" href="/assets/webmanifest/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="/apps/css/site.css?v=39">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/apps/css/site.css?v=42">
 <script type="speculationrules">
 {"prerender": [{"urls": ["/", "/apps/wayl/case", "/apps/sudoku", "/apps/sudoku/privacy", "/apps/sudoku/terms", "/apps/color", "/apps/color/privacy", "/apps/color/terms", "/apps/palette", "/apps/palette/privacy", "/apps/palette/terms", "/apps/slate", "/apps/slate/privacy", "/apps/slate/terms", "/apps/hints", "/apps/hints/privacy", "/apps/hints/terms", "/apps/wayl", "/apps/wayl/privacy", "/apps/wayl/terms"], "eagerness": "eager"}]}
 </script>
@@ -25,13 +25,6 @@
 <div class="shell">
     <header class="top">
       <a class="name logo-eg" href="/" aria-label="egenesio, home">eg</a>
-      <div class="controls">
-        <div class="lang-wrap">
-        <button class="lang-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><svg class="globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 2.6 15.2 0 18M12 3c-2.6 2.8-2.6 15.2 0 18"/></svg><span class="lang-current">EN</span></button>
-        <ul class="lang-menu" role="listbox"></ul>
-      </div>
-<button class="theme-btn" id="theme" type="button" aria-label="Switch theme"><span class="theme-icon"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span></button>
-      </div>
     </header>
     <main class="home-main">
       <section class="home-hero" aria-labelledby="hero-name">
@@ -39,8 +32,8 @@
         <h1 class="hero__name" id="hero-name">Elisa <em>Genesio</em></h1>
         <p class="hero__desc" data-i18n-html="heroDesc">Builder of small things.<br>Always curious, always caffeinated.</p>
         <div class="hero__actions">
-          <a class="pill" href="https://github.com/egenesi0" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-i18n="heroGithub">GitHub Profile</span></a>
-          <a class="pill" href="https://egenesio.itch.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z"/></svg><span>itch.io</span></a>
+          <a class="pill solid" href="/projects/">Projects</a>
+          <a class="pill" href="/cv/">CV</a>
         </div>
       </section>
 
@@ -63,14 +56,40 @@
       <section class="home-sec" id="contact" aria-labelledby="contact-title">
         <div class="sec-head"><h2 class="sec-title" id="contact-title" data-i18n-html="contactsHeading">Contact<br><em>me.</em></h2></div>
         <p class="page__text"><span data-i18n="contactsSub">Direct lines and social profiles.</span></p>
-        <ul class="linklist"><li><a href="mailto:egenesio@proton.me"><span data-i18n="contactEmail">Email</span><small>egenesio@proton.me</small></a></li><li><a href="https://github.com/egenesi0" target="_blank" rel="noopener"><span data-i18n="contactGithub">GitHub</span><small>egenesi0</small></a></li><li><a href="https://www.linkedin.com/in/egenesi0" target="_blank" rel="noopener"><span data-i18n="contactLinkedin">LinkedIn</span><small>egenesi0</small></a></li><li><a href="https://www.instagram.com/egenesio_" target="_blank" rel="noopener"><span data-i18n="contactInstagram">Instagram</span><small>egenesio_</small></a></li><li><a href="https://ko-fi.com/egenesio" target="_blank" rel="noopener"><span data-i18n="contactKofi">Ko-fi</span><small>egenesio</small></a></li></ul>
+        <ul class="linklist"><li><a href="mailto:egenesio@proton.me"><span data-i18n="contactEmail">Email</span><small>egenesio@proton.me</small></a></li><li><a href="https://github.com/egenesi0" target="_blank" rel="noopener"><span data-i18n="contactGithub">GitHub</span><small>egenesi0</small></a></li><li><a href="https://www.linkedin.com/in/egenesi0" target="_blank" rel="noopener"><span data-i18n="contactLinkedin">LinkedIn</span><small>egenesi0</small></a></li><li><a href="https://www.instagram.com/egenesio_" target="_blank" rel="noopener"><span data-i18n="contactInstagram">Instagram</span><small>egenesio_</small></a></li><li><a href="https://bsky.app/profile/egenesio.com" target="_blank" rel="noopener"><span>Bluesky</span><small>@egenesio.com</small></a></li><li><a href="https://ko-fi.com/egenesio" target="_blank" rel="noopener"><span data-i18n="contactKofi">Ko-fi</span><small>egenesio</small></a></li></ul>
         <p class="cv-link"><a class="textlink" href="/cv/" data-i18n="cvLink">CV and downloads →</a></p>
       </section>
     </main>
-    <footer class="foot"><span data-i18n="footerCredit">Elisa Genesio · egenesio.com</span><span data-i18n="footerCopyright">© 2026 · all rights reserved</span><a href="https://ko-fi.com/egenesio" target="_blank" rel="noopener" data-i18n="donateShort">Donate ↗</a></footer>
-    <nav class="dock" aria-label="Main"><span class="dock__pill" aria-hidden="true"></span><a class="dock__item" href="/" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="navHome">Home</span></a><a class="dock__item" href="#apps"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span data-i18n="navApps">Apps</span></a><a class="dock__item" href="#about"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i18n="navAbout">About</span></a><a class="dock__item" href="#contact"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-i18n="navContacts">Contacts</span></a></nav>
+    <nav class="statusline" aria-label="Status and navigation">
+      <span class="statusline__mode" aria-hidden="true">NORMAL</span>
+      <ul class="statusline__nav">
+        <li><a href="/" data-key="gh" aria-current="page"><span data-i18n="navHome">Home</span></a></li>
+        <li><a href="/projects/" data-key="gp"><span data-i18n="navProjects">Projects</span></a></li>
+        <li><a href="/about/" data-key="ga"><span data-i18n="navAbout">About</span></a></li>
+        <li><a href="/now/" data-key="gn"><span data-i18n="navNow">Now</span></a></li>
+        <li><a href="/#contact" data-key="gc"><span data-i18n="navContacts">Contacts</span></a></li>
+      </ul>
+      <span class="statusline__site" aria-hidden="true">egenesio.com</span>
+      <span class="statusline__lang" role="group" aria-label="Language"></span>
+      <button class="statusline__btn" id="theme" type="button" aria-label="Switch theme"><span data-i18n="statusTheme">theme</span> <span class="statusline__val"></span></button>
+      <span class="statusline__date" aria-hidden="true">2026-12</span>
+      <button class="statusline__btn" id="kbd-open" type="button" aria-controls="kbd-help">? keys</button>
+    </nav>
+    <dialog id="kbd-help" class="kbd" aria-labelledby="kbd-title">
+      <h2 id="kbd-title">Keys</h2>
+      <dl>
+        <div><dt><kbd>g</kbd> then <kbd>h</kbd> <kbd>p</kbd> <kbd>a</kbd> <kbd>n</kbd> <kbd>c</kbd></dt><dd>go to home, projects, about, now, contacts</dd></div>
+        <div><dt><kbd>j</kbd> / <kbd>k</kbd></dt><dd>move down / up the project list</dd></div>
+        <div><dt><kbd>enter</kbd></dt><dd>open the focused project</dd></div>
+        <div><dt><kbd>l</kbd></dt><dd>switch language, en / it</dd></div>
+        <div><dt><kbd>t</kbd></dt><dd>switch theme</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>show or hide this list</dd></div>
+        <div><dt><kbd>esc</kbd></dt><dd>close</dd></div>
+      </dl>
+    </dialog>
 </div>
-<script src="/apps/js/apps.js?v=17"></script>
-<script src="/apps/js/site.js?v=25"></script>
+<script src="/apps/js/apps.js?v=18"></script>
+<script src="/apps/js/site.js?v=32"></script>
+<script src="/apps/js/keys.js?v=3"></script>
 </body>
 </html>

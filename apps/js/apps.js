@@ -191,6 +191,18 @@ window.APPS = [
     "stage": "budding"
   },
   {
+    "slug": "poesie",
+    "name": "poesie",
+    "path": "https://poesie.egenesio.com",
+    "web": "https://poesie.egenesio.com",
+    "tagline": {
+      "en": "Poetry written in the terminal, one poem at a time.",
+      "it": "Poesia scritta nel terminale, una poesia alla volta."
+    },
+    "features": { "en": [], "it": [] },
+    "stage": "budding"
+  },
+  {
     "slug": "slate",
     "name": "Slate",
     "path": "/apps/slate",

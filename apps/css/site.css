@@ -62,48 +62,27 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pill.off { color: var(--mid); border-color: var(--hair); cursor: default; }
 .pill.off:hover { background: transparent; color: var(--mid); }
 
-/* Donate, language and theme share one pill height. */
-.donate, .theme-btn, .lang-toggle {
+/* Donate link. */
+.donate {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   height: 44px; padding: 0 16px; border-radius: var(--radius-pill);
   border: 1.5px solid var(--line); background: transparent; color: var(--text);
   font: 600 14px/1 Inter, system-ui, sans-serif; white-space: nowrap;
   transition: background-color .2s, color .2s;
 }
-.donate:hover, .theme-btn:hover, .lang-toggle:hover, .lang-toggle[aria-expanded="true"] { background: var(--text); color: var(--bg); }
+.donate:hover { background: var(--text); color: var(--bg); }
 .donate .cup { flex: 0 0 auto; }
-.theme-btn { width: 44px; height: 44px; padding: 0; border-radius: 999px; }
-.theme-icon { display: inline-flex; width: 16px; height: 16px; }
-.theme-icon svg { width: 16px; height: 16px; }
-.globe { flex: 0 0 auto; }
 
 /* ─── TOP BAR ─── */
 .shell { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding: 0 20px; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 72px; flex: none; }
-.name, .logo-eg { font: 800 22px/1 Inter, system-ui, sans-serif; letter-spacing: -0.03em; color: var(--text); white-space: nowrap; }
-.controls { display: flex; align-items: center; gap: 8px; }
-.lang-wrap { position: relative; display: inline-flex; }
-.lang-menu {
-  display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 30;
-  min-width: 140px; list-style: none; margin: 0; padding: 6px;
-  background: var(--bg); border: 1.5px solid var(--line); border-radius: 20px;
-}
-.lang-menu.show { display: block; }
-.lang-menu li { padding: 8px 14px; border-radius: var(--radius-pill); cursor: pointer; font: 600 14px/1.2 Inter, system-ui, sans-serif; color: var(--text); }
-.lang-menu li:hover, .lang-menu li[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
-
-/* ─── FOOTER ─── */
-.foot { padding: 24px 0 32px; color: var(--mid); font-size: 13px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; flex: none; }
-.foot a { min-height: 44px; display: inline-flex; align-items: center; transition: color .2s; }
-.foot a:hover { color: var(--text); }
-.foot .legal-links { white-space: nowrap; }
-.foot > span:nth-child(2) { order: 3; flex-basis: 100%; text-align: center; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; }
+.name, .logo-eg { font: 800 22px/1 var(--display); letter-spacing: -0.03em; color: var(--text); white-space: nowrap; }
 
 /* ─── HOME LIST: hairline rows, no cards ─── */
 .home-page { height: auto; min-height: 100vh; min-height: 100svh; overflow: visible; }
 .home-page .shell { height: auto; min-height: 100vh; min-height: 100svh; }
 .home-main { flex: 1; display: flex; flex-direction: column; gap: 28px; padding-top: 8px; }
-.apps-title { font: 800 clamp(2.6rem, 9vw, 4.6rem)/1 Inter, system-ui, sans-serif; letter-spacing: -0.04em; }
+.apps-title { font: 800 clamp(2.6rem, 9vw, 4.6rem)/1 var(--display); letter-spacing: -0.04em; }
 .bio { color: var(--mid); font-size: 17px; line-height: 1.45; max-width: 46ch; }
 .app-list { list-style: none; border-top: 1.5px solid var(--line); }
 .app-list li { border-bottom: 1px solid var(--hair); }
@@ -111,7 +90,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (min-width: 700px) {
   .app-row:hover { background: rgba(143, 209, 158, 0.28); padding-left: 16px; padding-right: 16px; }
 }
-.row-title { display: block; font: 800 clamp(2rem, 8vw, 4.2rem)/1.02 Inter, system-ui, sans-serif; letter-spacing: -0.04em; }
+.row-title { display: block; font: 800 clamp(2rem, 8vw, 4.2rem)/1.02 var(--display); letter-spacing: -0.04em; }
 .row-tag { display: block; color: var(--mid); font-size: 14px; margin-top: 4px; font-family: "JetBrains Mono", ui-monospace, monospace; }
 .row-arrow { font-size: 22px; color: var(--mid); transition: transform .3s var(--ease), color .3s; }
 @media (min-width: 700px) {
@@ -125,7 +104,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .app-head { display: flex; flex-direction: column; gap: 0; margin-top: 24px; }
 .app-head__text { min-width: 0; }
 .meta { font: 400 13px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--mid); }
-.app-title { margin-top: 12px; font: 800 clamp(3.4rem, 14vw, 7.5rem)/0.95 Inter, system-ui, sans-serif; letter-spacing: -0.05em; }
+.app-title { margin-top: 12px; font: 800 clamp(3.4rem, 14vw, 7.5rem)/0.95 var(--display); letter-spacing: -0.05em; }
 .lede { margin-top: 18px; font-size: 18px; line-height: 1.45; max-width: 46ch; color: var(--text); }
 .preview { margin-top: 28px; color: var(--text); aspect-ratio: 7 / 4; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .preview svg { width: 60%; max-width: 360px; height: auto; display: block; }
@@ -145,7 +124,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ─── PHONES ─── */
 @media (max-width: 1023px) {
   .top { height: 60px; }
-  .foot { padding: 12px 0 16px; }
 }
 
 /* ─── DESKTOP: text on the left, the drawing frame on the right (Round 5 app page) ─── */
@@ -153,7 +131,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .shell { padding: 0 48px; }
   .top { display: flex; align-items: center; justify-content: space-between; height: 84px; }
   .top .name { justify-self: start; }
-  .top .controls { justify-self: end; }
   .home-main { max-width: 980px; }
   .app-list { max-width: 980px; }
   .app {
@@ -219,30 +196,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .legal-links a { color: var(--mid); }
 .legal-links a:hover { color: var(--text); }
 
-/* ─── DOCK: a floating pill. The green pill is one element that moves between pages. ─── */
-.dock {
-  position: fixed; left: 50%; bottom: 36px; transform: translateX(-50%); z-index: 40;
-  display: flex; align-items: center; gap: 4px; height: 52px; padding: 4px;
-  border: 1.5px solid var(--line); border-radius: var(--radius-pill); background: var(--bg);
-}
-.dock__item {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 44px; padding: 0 18px; border-radius: var(--radius-pill);
-  font: 600 14px/1 Inter, system-ui, sans-serif; color: var(--text); white-space: nowrap;
-  transition: background-color .2s, color .2s;
-}
-.dock__item:hover { background: var(--text); color: var(--bg); }
-.dock__item svg { flex: 0 0 auto; }
-.shell:has(.dock) .foot { padding-bottom: 112px; }
-.dock__pill {
-  position: absolute; top: 4px; bottom: 4px; left: 0; width: 0;
-  border-radius: var(--radius-pill); background: var(--accent);
-  pointer-events: none;
-}
-.dock--ready .dock__pill { transition: left .5s var(--ease), width .5s var(--ease); }
-.dock__item { position: relative; z-index: 1; }
-.dock__item[aria-current="page"], .dock__item[aria-current="page"]:hover { background: transparent; color: var(--accent-ink); }
-.dock__item[aria-current="page"]:hover { box-shadow: none; }
 
 /* ─── HOME: hero only, no scrolling ─── */
 body.hero-page, body.fit-page { height: 100vh; height: 100dvh; overflow: hidden; }
@@ -251,7 +204,7 @@ body.hero-page, body.fit-page { height: 100vh; height: 100dvh; overflow: hidden;
 .hero-page .shell { height: 100%; }
 .hero { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: 120px; }
 .hero__tag { font: 400 13px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--mid); letter-spacing: 0.04em; }
-.hero__name { margin-top: 14px; font: 800 clamp(3.2rem, 12vw, 8.5rem)/0.98 Inter, system-ui, sans-serif; letter-spacing: -0.05em; }
+.hero__name { margin-top: 14px; font: 800 clamp(3.2rem, 12vw, 8.5rem)/0.98 var(--display); letter-spacing: -0.05em; }
 .hero__name em { font-style: normal; background: var(--accent); color: var(--accent-ink); padding: 0 0.14em; border-radius: 0.2em; }
 .hero__desc { margin-top: 20px; font-size: 18px; line-height: 1.45; color: var(--mid); }
 .hero__actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
@@ -261,7 +214,7 @@ body.hero-page, body.fit-page { height: 100vh; height: 100dvh; overflow: hidden;
 
 /* ─── ABOUT and CONTACTS pages ─── */
 .page { flex: 1; max-width: 760px; padding: 24px 0 120px; }
-.page__title { margin-top: 16px; font: 800 clamp(3rem, 10vw, 6.5rem)/0.95 Inter, system-ui, sans-serif; letter-spacing: -0.05em; }
+.page__title { margin-top: 16px; font: 800 clamp(3rem, 10vw, 6.5rem)/0.95 var(--display); letter-spacing: -0.05em; }
 .page__text { margin-top: 28px; }
 .page__text p { font-size: clamp(15px, 2.2vw, 18px); line-height: 1.55; max-width: 60ch; margin-bottom: 12px; }
 .fit-page .page__title { font-size: clamp(2.8rem, 9vw, 6rem); }
@@ -275,17 +228,12 @@ body.hero-page, body.fit-page { height: 100vh; height: 100dvh; overflow: hidden;
 .linklist a:hover { color: var(--mid); }
 .linklist small { font: 400 13px/1.2 "JetBrains Mono", ui-monospace, monospace; color: var(--mid); }
 .linklist li { min-width: 0; }
-@media (max-width: 699px) {
-  .shell:has(.dock) .foot { padding-bottom: 104px; }
-  .dock__item { width: 52px; padding: 0; }
-  .dock__item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
 
 /* ─── CASE STUDY: the WAYL page, in the same system as the rest of the site ─── */
 .case { flex: 1; max-width: 880px; padding: 24px 0 120px; }
 .case-page .back { margin-bottom: 8px; }
 .case-hero { margin-top: 24px; }
-.case-title { display: flex; align-items: center; gap: 0.16em; font: 800 clamp(4.2rem, 15vw, 9.5rem)/0.9 Inter, system-ui, sans-serif; letter-spacing: -0.05em; margin-top: 12px; }
+.case-title { display: flex; align-items: center; gap: 0.16em; font: 800 clamp(4.2rem, 15vw, 9.5rem)/0.9 var(--display); letter-spacing: -0.05em; margin-top: 12px; }
 .case-logo { width: 0.62em; height: 0.62em; flex: 0 0 auto; }
 .case-tagline { margin-top: 20px; font-size: 20px; line-height: 1.45; color: var(--mid); max-width: 48ch; }
 .case-hero .actions { margin-top: 28px; }
@@ -315,10 +263,10 @@ body.hero-page, body.fit-page { height: 100vh; height: 100dvh; overflow: hidden;
 .dec code { font: 400 13px "JetBrains Mono", ui-monospace, monospace; background: var(--accent); color: var(--accent-ink); padding: 0 4px; border-radius: 6px; }
 .chips--nodes { margin-top: 20px; }
 .stats { list-style: none; display: flex; flex-wrap: wrap; gap: 40px; }
-.stats strong { display: block; font: 800 56px/1 Inter, system-ui, sans-serif; letter-spacing: -0.04em; }
+.stats strong { display: block; font: 800 56px/1 var(--display); letter-spacing: -0.04em; }
 .stats span { display: block; margin-top: 6px; font: 400 12px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--mid); }
 .case-end { margin-top: 80px; padding-top: 36px; border-top: 1.5px solid var(--line); }
-.case-end h2 { font: 800 clamp(3rem, 10vw, 6rem)/0.95 Inter, system-ui, sans-serif; letter-spacing: -0.05em; }
+.case-end h2 { font: 800 clamp(3rem, 10vw, 6rem)/0.95 var(--display); letter-spacing: -0.05em; }
 .case-end p { margin-top: 16px; font-size: 18px; line-height: 1.5; max-width: 50ch; color: var(--mid); }
 .case-end .actions { margin-top: 28px; }
 @media (min-width: 700px) {
@@ -327,16 +275,12 @@ body.hero-page, body.fit-page { height: 100vh; height: 100dvh; overflow: hidden;
   .facts > div { border-bottom: 1px solid var(--hair); }
 }
 
-/* ─── THEME: light, dark or system. The icon shows the current choice. ─── */
-.theme-icon svg { display: none; width: 16px; height: 16px; }
-html[data-pref="light"] .theme-btn .icon-sun,
-html[data-pref="dark"] .theme-btn .icon-moon,
-html[data-pref="system"] .theme-btn .icon-system { display: block; }
 
 /* ─── HOME: one scrolling page. Direction A: paper editorial, a serif for the name and section titles,
    growth-stage tags (seedling · budding · evergreen). Accent stays a surface, never text on paper. ─── */
 :root {
-  --serif: "Instrument Serif", Georgia, serif;
+  --serif: "Syne", Georgia, serif;
+  --display: "Syne", Inter, system-ui, sans-serif;
   --tag-bg: #E4EFB8;
   --tag-ink: #1B4332;
   --name-accent: #1B4332;
@@ -386,7 +330,6 @@ html[data-pref="system"] .theme-btn .icon-system { display: block; }
 }
 .home-page .page__text strong { font-weight: 400; font-style: italic; color: var(--name-accent); }
 .home-page .page__sub { margin-top: 36px; }
-.home-page .foot { margin-top: 64px; }
 
 @media (max-width: 640px) {
   .home-page .app-row { grid-template-columns: 32px minmax(0, 1fr); }
@@ -452,11 +395,98 @@ html[data-pref="system"] .theme-btn .icon-system { display: block; }
 .todo-note { color: var(--mid); font: 400 13px/1.5 "JetBrains Mono", ui-monospace, monospace; border-left: 2px dashed var(--mid); padding-left: 10px; }
 .project-list .row-main { display: grid; gap: 4px; min-width: 0; }
 .project-list .app-row .num { align-self: center; }
-.project-list .row-title { font: 800 clamp(1.8rem, 6vw, 3rem)/1.05 Inter, system-ui, sans-serif; letter-spacing: -0.04em; }
+.project-list .row-title { font: 800 clamp(1.8rem, 6vw, 3rem)/1.05 var(--display); letter-spacing: -0.04em; }
 /* Rows rise in once, in order, on first visit. Interrupting or reduced motion keeps them still. */
 .project-list li { animation: row-in 360ms var(--ease) both; }
 .project-list li:nth-child(2) { animation-delay: 60ms; }
 .project-list li:nth-child(3) { animation-delay: 120ms; }
 @keyframes row-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .project-list li { animation: none; } }
-.sub-page .foot { margin-top: 64px; }
+
+/* ─── HOME: key list, isometric grid, hover lift ─── */
+
+.kbd { border: 1.5px solid var(--line); border-radius: 16px; padding: 24px; background: var(--bg); color: var(--text); max-width: 360px; width: calc(100% - 32px); }
+.kbd::backdrop { background: rgba(0, 0, 0, 0.4); }
+.kbd h2 { font: 800 22px/1 var(--display); letter-spacing: -0.02em; margin-bottom: 16px; }
+.kbd dl { display: grid; gap: 10px; }
+.kbd dl > div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: center; font-size: 15px; }
+.kbd dt kbd { font: 500 13px "JetBrains Mono", ui-monospace, monospace; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; }
+.kbd dd { color: var(--mid); }
+
+/* Isometric grid behind the home list: two faint diagonals, in the page's own colour */
+.home-page #app-list {
+  background-image:
+    linear-gradient(30deg, rgba(127, 127, 127, 0.10) 1px, transparent 1px),
+    linear-gradient(-30deg, rgba(127, 127, 127, 0.10) 1px, transparent 1px);
+  background-size: 64px 110px;
+  background-position: center top;
+}
+
+/* Rows lift a little on hover, only where a pointer can hover */
+@media (hover: hover) and (pointer: fine) {
+  .home-page .app-row { transition: transform 200ms var(--ease), background-color .25s var(--ease); }
+  .home-page .app-row:hover { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page .app-row:hover { transform: none; }
+}
+
+/* ─── PROJECTS: an album tracklist, two sides ─── */
+.side { margin-top: 56px; }
+.side__title { font: 800 clamp(1.6rem, 4vw, 2.2rem)/1.1 var(--display); letter-spacing: -0.03em; padding-bottom: 12px; border-bottom: 1.5px solid var(--line); }
+.side__title span { font: 400 14px/1 "JetBrains Mono", ui-monospace, monospace; color: var(--mid); letter-spacing: 0; margin-left: 8px; }
+.tracklist { list-style: none; }
+.track { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: baseline; column-gap: 14px; row-gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--hair); color: var(--text); }
+.track__num { font: 400 13px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--mid); }
+.track__name { font: 800 clamp(1.4rem, 3.4vw, 2rem)/1.1 var(--display); letter-spacing: -0.03em; }
+.track__desc { grid-column: 2; font: 400 13px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--mid); }
+.track .stage { grid-column: 3; grid-row: 1; align-self: center; }
+.track:hover .track__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* ─── STATUS LINE: the one bar on every page. Mode, navigation, language and theme. Always visible. ─── */
+.shell { padding-bottom: 120px; }
+@media (min-width: 700px) { .shell { padding-bottom: 88px; } }
+.statusline {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px;
+  padding: 6px 20px calc(6px + env(safe-area-inset-bottom));
+  border-top: 1.5px solid var(--line); background: var(--bg);
+  font: 400 12px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--mid);
+  user-select: none; -webkit-user-select: none;
+}
+.statusline__mode { color: var(--text); font-weight: 500; letter-spacing: 0.08em; }
+.statusline__nav { display: flex; flex-wrap: wrap; gap: 0 14px; list-style: none; margin: 0; padding: 0; }
+.statusline__nav a {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--text);
+  font: 600 13px/1 Inter, system-ui, sans-serif; text-decoration: none;
+  transition: color .2s var(--ease);
+}
+.statusline__nav a:hover { color: var(--accent); }
+.statusline__nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.statusline__site, .statusline__date { white-space: nowrap; }
+.statusline__lang { display: inline-flex; gap: 2px; margin-left: auto; }
+.statusline__btn {
+  min-height: 44px; min-width: 44px; padding: 0 8px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--text); font: inherit; cursor: pointer;
+  transition: background-color .2s var(--ease), color .2s var(--ease), transform 160ms var(--ease);
+}
+.statusline__btn:hover { background: var(--text); color: var(--bg); }
+.statusline__btn:active { transform: scale(0.97); }
+.statusline__btn[aria-pressed="true"] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.statusline a:focus-visible, .statusline__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 699px) {
+  .statusline { gap: 2px 12px; padding: 4px 12px calc(4px + env(safe-area-inset-bottom)); }
+  .statusline__site, .statusline__date { display: none; }
+  .statusline__nav { gap: 0 10px; }
+  .statusline__nav a { font-size: 12px; }
+  .statusline__lang { margin-left: auto; }
+}
+
+/* ─── NAME: types out once per session, then scrolls away softly. Reduced motion shows it at once. ─── */
+.home-page .hero__name.is-typing::after { content: "▍"; font-weight: 400; color: var(--mid); margin-left: 0.04em; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home-page .hero__name { animation: name-leave linear both; animation-timeline: view(); animation-range: exit 0% exit 70%; }
+  }
+}
+@keyframes name-leave { to { opacity: 0.12; transform: translateY(-28px); } }
