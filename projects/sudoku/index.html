@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-pref="system">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var p=localStorage.getItem("theme");if(p!=="light"&&p!=="dark"&&p!=="system")p="system";var h=document.documentElement;h.dataset.pref=p;h.dataset.theme=p==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p;}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku · case study · Elisa Genesio</title>
+<meta name="description" content="Sudoku: a puzzle library, a web game and mobile apps, by Elisa Genesio.">
+<meta property="og:title" content="Sudoku · case study · Elisa Genesio">
+<meta property="og:description" content="Sudoku: a puzzle library, a web game and mobile apps, by Elisa Genesio.">
+<link rel="canonical" href="https://egenesio.com/projects/sudoku/">
+<link rel="icon" href="/assets/icons/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/apps/css/site.css?v=39">
+</head>
+<body class="sub-page" data-page="projects">
+<div class="shell">
+<header class="top">
+<a class="name logo-eg" href="/" aria-label="egenesio, home">eg</a>
+<div class="controls"><button class="theme-btn" id="theme" type="button" aria-label="Switch theme"><span class="theme-icon"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span></button></div>
+</header>
+<main class="case">
+  <a class="pill back" href="/projects/">← all projects</a>
+  <header class="case-hero">
+    <p class="meta">case study · shipped</p>
+    <h1 class="case-title">Sudoku</h1>
+    <p class="case-tagline">A sudoku generator that starts as a library, becomes a web game with daily puzzles, and ends up as Android and iOS apps.</p>
+    <div class="actions">
+      <a class="pill solid" href="https://sudoku.egenesio.com" target="_blank" rel="noopener">play on the web</a>
+      <a class="pill" href="https://github.com/egenesi0/sudoku-mobile" target="_blank" rel="noopener">mobile repo</a>
+      <a class="pill" href="https://github.com/egenesi0/sudoku-game" target="_blank" rel="noopener">web repo</a>
+    </div>
+  </header>
+
+  <section class="case-sec">
+    <p class="sec-label">01 // problem</p>
+    <p>I wanted a sudoku that is calm to play and fair to solve. Most puzzle sites either show ads or give you a board where you can’t tell how hard a puzzle really is.</p>
+  </section>
+
+  <section class="case-sec">
+    <p class="sec-label">02 // what I built</p>
+    <ul class="bullets">
+      <li><strong>A library.</strong> A generator that makes puzzles with a single solution and grades them into six levels by the solving techniques they need.</li>
+      <li><strong>A web game.</strong> The library in the browser, with daily challenges and stats, and no sign-up.</li>
+      <li><strong>Mobile apps.</strong> The web game wrapped with Capacitor for Android and iOS.</li>
+    </ul>
+  </section>
+
+  <section class="case-sec">
+    <p class="sec-label">03 // decisions and trade-offs</p>
+    <article class="dec">
+      <h3>Grade puzzles by technique, not by blank cells</h3>
+      <dl>
+        <div><dt>context</dt><dd>“Easy” is usually just “more numbers filled in”, which doesn’t match how people feel about difficulty.</dd></div>
+        <div><dt>choice</dt><dd>The generator checks which techniques a puzzle needs to solve it and places it in one of six levels.</dd></div>
+        <div><dt>trade-off</dt><dd><span class="todo-note">Draft: say what the grading costs and how you handled it.</span></dd></div>
+      </dl>
+    </article>
+    <article class="dec">
+      <h3>One core, three shells</h3>
+      <dl>
+        <div><dt>context</dt><dd>The same game needed to work in the browser and as a phone app without two codebases.</dd></div>
+        <div><dt>choice</dt><dd>The mobile apps wrap the web game with Capacitor instead of rewriting it.</dd></div>
+        <div><dt>trade-off</dt><dd>Touch and store details need care per platform, so the wrapper is not free of work.</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <section class="case-sec">
+    <p class="sec-label">04 // what I’d do next</p>
+    <p class="todo-note">Draft: what you would build next.</p>
+  </section>
+
+  <section class="case-sec">
+    <p class="sec-label">05 // how I used AI</p>
+    <p class="todo-note">Draft: one honest line on which parts used an AI assistant and which you designed.</p>
+  </section>
+</main>
+<footer class="foot"><span>Elisa Genesio · egenesio.com</span><span>© 2026 · all rights reserved</span><a href="https://ko-fi.com/egenesio" target="_blank" rel="noopener">Donate ↗</a></footer>
+<nav class="dock" aria-label="Main"><span class="dock__pill" aria-hidden="true"></span><a class="dock__item" href="/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a class="dock__item" href="/projects/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span>Projects</span></a><a class="dock__item" href="/about/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>About</span></a><a class="dock__item" href="/now/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Now</span></a><a class="dock__item" href="/#contact"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contacts</span></a></nav>
+</div>
+<script src="/apps/js/site.js?v=26"></script>
+</body>
+</html>
