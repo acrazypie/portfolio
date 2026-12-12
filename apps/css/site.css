@@ -4,7 +4,7 @@
 
 :root {
   color-scheme: light;
-  --bg: #F1F0EC;
+  --bg: #F2F0EB;
   --text: #121212;
   --mid: #585858;
   --line: #121212;
@@ -233,7 +233,7 @@ body.hero-page, body.fit-page { height: 100vh; height: 100dvh; overflow: hidden;
 .case { flex: 1; max-width: 880px; padding: 24px 0 120px; }
 .case-page .back { margin-bottom: 8px; }
 .case-hero { margin-top: 24px; }
-.case-title { display: flex; align-items: center; gap: 0.16em; font: 800 clamp(4.2rem, 15vw, 9.5rem)/0.9 var(--display); letter-spacing: -0.05em; margin-top: 12px; }
+.case-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.16em; font: 800 clamp(2.4rem, 13vw, 9.5rem)/0.9 var(--display); letter-spacing: -0.05em; margin-top: 12px; }
 .case-logo { width: 0.62em; height: 0.62em; flex: 0 0 auto; }
 .case-tagline { margin-top: 20px; font-size: 20px; line-height: 1.45; color: var(--mid); max-width: 48ch; }
 .case-hero .actions { margin-top: 28px; }
@@ -354,6 +354,7 @@ body.hero-page, body.fit-page { height: 100vh; height: 100dvh; overflow: hidden;
 .cv { max-width: 780px; margin: 0 auto; padding: 20px 24px 96px; }
 .cv-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0 28px; }
 .cv-dl { display: flex; flex-wrap: wrap; gap: 8px; }
+.cv-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .cv-dl .pill { height: 40px; padding: 0 16px; font-size: 14px; }
 .cv-name { margin-top: 8px; font: 400 clamp(3.4rem, 11vw, 6.4rem)/0.92 var(--serif); letter-spacing: -0.02em; }
 .cv-name em { font-style: italic; color: var(--name-accent); }
@@ -390,6 +391,7 @@ body.hero-page, body.fit-page { height: 100vh; height: 100dvh; overflow: hidden;
 
 /* ─── SUBPAGES: about, now, projects and their case studies ─── */
 .name-em { font-style: normal; background: var(--accent); color: var(--accent-ink); padding: 0 0.12em; border-radius: 0.18em; }
+.name-em { display: inline-block; white-space: nowrap; }
 .textlink-inline { color: var(--text); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .textlink-inline:hover { color: var(--mid); }
 .todo-note { color: var(--mid); font: 400 13px/1.5 "JetBrains Mono", ui-monospace, monospace; border-left: 2px dashed var(--mid); padding-left: 10px; }
@@ -443,43 +445,112 @@ body.hero-page, body.fit-page { height: 100vh; height: 100dvh; overflow: hidden;
 .track .stage { grid-column: 3; grid-row: 1; align-self: center; }
 .track:hover .track__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
-/* ─── STATUS LINE: the one bar on every page. Mode, navigation, language and theme. Always visible. ─── */
+/* ─── STATUS LINE: one bar on every page. Mode, navigation, language and theme. Always visible. ─── */
 .shell { padding-bottom: 120px; }
-@media (min-width: 700px) { .shell { padding-bottom: 88px; } }
+@media (min-width: 700px) { .shell { padding-bottom: 96px; } }
 .statusline {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px;
-  padding: 6px 20px calc(6px + env(safe-area-inset-bottom));
-  border-top: 1.5px solid var(--line); background: var(--bg);
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px;
+  padding: 4px 12px; border-radius: 8px;
+  background: linear-gradient(var(--hair), var(--hair)), var(--bg);
   font: 400 12px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--mid);
   user-select: none; -webkit-user-select: none;
 }
-.statusline__mode { color: var(--text); font-weight: 500; letter-spacing: 0.08em; }
+.statusline__mode { padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 500; }
 .statusline__nav { display: flex; flex-wrap: wrap; gap: 0 14px; list-style: none; margin: 0; padding: 0; }
 .statusline__nav a {
-  display: inline-flex; align-items: center; min-height: 44px; color: var(--text);
+  display: inline-flex; align-items: center; min-height: 32px; color: var(--text);
   font: 600 13px/1 Inter, system-ui, sans-serif; text-decoration: none;
   transition: color .2s var(--ease);
 }
 .statusline__nav a:hover { color: var(--accent); }
 .statusline__nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .statusline__site, .statusline__date { white-space: nowrap; }
-.statusline__lang { display: inline-flex; gap: 2px; margin-left: auto; }
+.statusline__lang { display: inline-flex; align-items: center; margin-left: auto; }
+.statusline__sep { color: var(--mid); }
 .statusline__btn {
-  min-height: 44px; min-width: 44px; padding: 0 8px; border: 0; border-radius: 6px;
+  min-height: 32px; min-width: 32px; padding: 0 6px; border: 0; border-radius: 6px;
   background: transparent; color: var(--text); font: inherit; cursor: pointer;
   transition: background-color .2s var(--ease), color .2s var(--ease), transform 160ms var(--ease);
 }
+.statusline__lang .statusline__btn { min-width: 0; padding: 0 2px; }
+.statusline__lang [aria-pressed="true"] { color: var(--accent); font-weight: 700; }
+.statusline__lang [aria-pressed="false"] { color: var(--mid); font-weight: 400; }
 .statusline__btn:hover { background: var(--text); color: var(--bg); }
 .statusline__btn:active { transform: scale(0.97); }
-.statusline__btn[aria-pressed="true"] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .statusline a:focus-visible, .statusline__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* the tap area stays larger than the drawn control */
+.statusline button, .statusline__nav a, .statusline__current { position: relative; }
+.statusline button::before, .statusline__nav a::before { content: ""; position: absolute; inset: -6px -4px; }
 @media (max-width: 699px) {
-  .statusline { gap: 2px 12px; padding: 4px 12px calc(4px + env(safe-area-inset-bottom)); }
-  .statusline__site, .statusline__date { display: none; }
+  .statusline { gap: 2px 12px; padding: 3px 10px; }
+  .statusline__site, .statusline__date, #kbd-open { display: none; }
   .statusline__nav { gap: 0 10px; }
   .statusline__nav a { font-size: 12px; }
-  .statusline__lang { margin-left: auto; }
+}
+
+/* ─── STATUS SHEET (phones): the mode button opens the page list ─── */
+.statusline__menu { border: 0; font: inherit; cursor: pointer; }
+.statusline__mode .mode--phone { display: none; }
+@media (min-width: 700px) { .statusline__menu { pointer-events: none; } }
+.statusline__current { display: none; color: var(--text); font: 600 13px/1 Inter, system-ui, sans-serif; }
+.status-sheet {
+  position: fixed; left: 12px; right: 12px; bottom: 50px; z-index: 45;
+  padding: 6px; border: 0; border-radius: 12px 12px 0 0;
+  background: linear-gradient(var(--hair), var(--hair)), var(--bg);
+  clip-path: inset(100% 0 0 0 round 12px 12px 0 0); visibility: hidden;
+  transition: clip-path 380ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s linear 380ms;
+}
+.status-sheet.is-open {
+  clip-path: inset(0 0 0 0 round 12px 12px 0 0); visibility: visible;
+  transition: clip-path 380ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s;
+}
+.statusline.is-sheet-open { border-top-left-radius: 0; border-top-right-radius: 0; }
+.statusline__current { transition: opacity 160ms var(--ease); }
+.statusline.is-sheet-open .statusline__current { opacity: 0; }
+.status-sheet__list { list-style: none; margin: 0; padding: 0; }
+.status-sheet__list li { opacity: 0; transform: translateY(10px); transition: opacity 160ms var(--ease), transform 220ms cubic-bezier(0.23, 1, 0.32, 1); }
+.status-sheet.is-open .status-sheet__list li { opacity: 1; transform: none; }
+.status-sheet.is-open .status-sheet__list li:nth-child(2) { transition-delay: 40ms; }
+.status-sheet.is-open .status-sheet__list li:nth-child(3) { transition-delay: 80ms; }
+.status-sheet.is-open .status-sheet__list li:nth-child(4) { transition-delay: 120ms; }
+.status-sheet.is-open .status-sheet__list li:nth-child(5) { transition-delay: 160ms; }
+.status-sheet__link {
+  display: flex; align-items: center; min-height: 52px; padding: 0 14px; border-radius: 8px;
+  color: var(--text); font: 700 20px/1 Inter, system-ui, sans-serif; text-decoration: none;
+}
+.status-sheet__link:hover, .status-sheet__link:focus-visible { background: var(--text); color: var(--bg); outline: none; }
+.status-sheet__link[aria-current="page"] { background: var(--text); color: var(--bg); }
+@media (prefers-reduced-motion: reduce) {
+  .status-sheet, .status-sheet.is-open { transition: none; }
+  .status-sheet__list li, .status-sheet.is-open .status-sheet__list li { transition: none; transition-delay: 0s; }
+}
+@media (max-width: 699px) {
+  .statusline__nav { display: none; }
+  .statusline__menu { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; border-radius: 999px; pointer-events: auto; }
+  .statusline__mode .mode--desk { display: none; }
+  .statusline__mode .mode--phone { display: inline; }
+  .statusline__current { display: inline-flex; align-items: center; min-height: 32px; }
+}
+@media (min-width: 700px) { .status-sheet { display: none; } }
+
+/* ─── HOME HERO: fills the first screen; the scroll cue tells you there is more ─── */
+.home-hero { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: calc(100svh - 72px); padding: 24px 0 120px; }
+@media (max-width: 1023px) { .home-hero { min-height: calc(100svh - 60px); } }
+.scroll-cue {
+  position: absolute; left: 0; bottom: 92px; display: inline-flex; align-items: center; gap: 12px;
+  min-height: 44px; color: var(--mid); font: 400 12px/1 "JetBrains Mono", ui-monospace, monospace; text-decoration: none;
+}
+.scroll-cue:hover { color: var(--text); }
+.scroll-cue__line { position: relative; width: 1px; height: 28px; overflow: hidden; background: var(--hair); }
+.scroll-cue__line::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 10px; background: var(--text); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue__line::after { animation: cue-drop 2.2s linear infinite; }
+}
+@keyframes cue-drop {
+  0% { transform: translateY(-10px); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(28px); opacity: 0; }
 }
 
 /* ─── NAME: types out once per session, then scrolls away softly. Reduced motion shows it at once. ─── */
