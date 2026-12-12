@@ -10,7 +10,7 @@
       navHome: "Home",
       navProjects: "Projects",
       navNow: "Now",
-      statusTheme: "theme",
+      scrollCue: "scroll",
       heroGithub: "GitHub Profile",
       aboutTitle: "About",
       stackTitle: "Stack",
@@ -74,7 +74,7 @@
       navHome: "Home",
       navProjects: "Progetti",
       navNow: "Now",
-      statusTheme: "tema",
+      scrollCue: "scorri",
       heroGithub: "GitHub Profile",
       aboutTitle: "Chi sono",
       stackTitle: "Stack",
@@ -552,11 +552,49 @@
   }
 
   // ---------- Start ----------
+  // Phones: the mode button opens a sheet with the pages. The links are copies of the bar's links,
+  // built before setLang runs, so they translate with the rest of the page.
+  function buildStatusSheet() {
+    const nav = document.querySelector('.statusline__nav');
+    const menu = document.querySelector('.statusline__menu');
+    if (!nav || !menu) return;
+    const sheet = document.createElement('div');
+    sheet.className = 'status-sheet';
+    sheet.id = 'status-sheet';
+    const list = document.createElement('ul');
+    list.className = 'status-sheet__list';
+    nav.querySelectorAll('a').forEach(a => {
+      const copy = a.cloneNode(true);
+      copy.className = 'status-sheet__link';
+      copy.removeAttribute('data-key');
+      const li = document.createElement('li');
+      li.appendChild(copy);
+      list.appendChild(li);
+    });
+    sheet.appendChild(list);
+    document.body.appendChild(sheet);
+    const setOpen = open => {
+      sheet.classList.toggle('is-open', open);
+      document.querySelector('.statusline')?.classList.toggle('is-sheet-open', open);
+      menu.setAttribute('aria-expanded', String(open));
+    };
+    menu.addEventListener('click', e => { e.stopPropagation(); setOpen(!sheet.classList.contains('is-open')); });
+    document.addEventListener('click', e => { if (!sheet.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  }
+
   // The language switch lives in the status line: one button per allowed language.
   function buildLangButtons(allowed) {
     document.querySelectorAll('.statusline__lang').forEach(group => {
       group.innerHTML = '';
-      allowed.forEach(code => {
+      allowed.forEach((code, i) => {
+        if (i > 0) {
+          const sep = document.createElement('span');
+          sep.className = 'statusline__sep';
+          sep.setAttribute('aria-hidden', 'true');
+          sep.textContent = '/';
+          group.appendChild(sep);
+        }
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'statusline__btn';
@@ -568,6 +606,9 @@
     });
   }
   function paintLangButtons(lang) {
+    const current = document.querySelector('.statusline__nav [aria-current="page"]');
+    const here = document.querySelector('.statusline__current');
+    if (here) here.textContent = current ? current.textContent.trim() : '';
     document.querySelectorAll('.statusline__lang [data-lang]').forEach(b => {
       b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     });
@@ -591,6 +632,7 @@
     const browser = (navigator.language || '').split('-')[0];
     const pick = [pathLang(), storedLang, document.body.dataset.defaultLang, browser].find(l => allowed.includes(l));
     buildLangButtons(allowed);
+    buildStatusSheet();
     setLang(pick || allowed[0]);
     prefetchSite();
     if (document.body.dataset.page === 'home') typeName();

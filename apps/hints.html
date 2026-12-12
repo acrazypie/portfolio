@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap"></noscript>
-<link rel="stylesheet" href="/apps/css/site.css?v=42">
+<link rel="stylesheet" href="/apps/css/site.css?v=54">
 <script type="speculationrules">
 {"prerender": [{"urls": ["/", "/apps/wayl/case", "/apps/sudoku", "/apps/sudoku/privacy", "/apps/sudoku/terms", "/apps/color", "/apps/color/privacy", "/apps/color/terms", "/apps/palette", "/apps/palette/privacy", "/apps/palette/terms", "/apps/slate", "/apps/slate/privacy", "/apps/slate/terms", "/apps/hints", "/apps/hints/privacy", "/apps/hints/terms", "/apps/wayl", "/apps/wayl/privacy", "/apps/wayl/terms"], "eagerness": "eager"}]}
 </script>
@@ -43,7 +43,8 @@
       </section>
     </main>
     <nav class="statusline" aria-label="Status and navigation">
-      <span class="statusline__mode" aria-hidden="true">NORMAL</span>
+      <button class="statusline__mode statusline__menu" type="button" aria-expanded="false" aria-controls="status-sheet"><span class="mode--desk">NORMAL</span><span class="mode--phone">menu</span></button>
+      <span class="statusline__current" aria-hidden="true"></span>
       <ul class="statusline__nav">
         <li><a href="/" data-key="gh"><span data-i18n="navHome">Home</span></a></li>
         <li><a href="/projects/" data-key="gp" aria-current="page"><span data-i18n="navProjects">Projects</span></a></li>
@@ -53,7 +54,7 @@
       </ul>
       <span class="statusline__site" aria-hidden="true">egenesio.com</span>
       <span class="statusline__lang" role="group" aria-label="Language"></span>
-      <button class="statusline__btn" id="theme" type="button" aria-label="Switch theme"><span data-i18n="statusTheme">theme</span> <span class="statusline__val"></span></button>
+      <button class="statusline__btn" id="theme" type="button" aria-label="Switch theme"><span class="statusline__val"></span></button>
       <span class="statusline__date" aria-hidden="true">2026-12</span>
       <button class="statusline__btn" id="kbd-open" type="button" aria-controls="kbd-help">? keys</button>
     </nav>
@@ -71,7 +72,7 @@
     </dialog>
 </div>
 <script src="/apps/js/apps.js?v=18"></script>
-<script src="/apps/js/site.js?v=32"></script>
+<script src="/apps/js/site.js?v=35"></script>
 <script src="/apps/js/keys.js?v=3"></script>
 </body>
 </html>
